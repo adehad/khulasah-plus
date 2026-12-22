@@ -1,3 +1,5 @@
+import { closingSalawatAdadaKhalqih, istikharah } from "@/data/shared/hadith";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -7,6 +9,7 @@ export default [
       "The Messenger of Allāh, may the blessings and peace of Allāh be upon him and his family, said: When anyone of you has an important matter to decide, let him pray two raka‛āt, other than the compulsory prayer, and then say:",
     entries: [
       new DhikrModel({
+        citations: istikharah,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ",
@@ -41,6 +44,21 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(
+            ...hadith("bukhari", "6382", "1166"),
+            ...hadith("nasai", "3253"),
+            ...hadith("abudawud", "1538"),
+            ...hadith("tirmidhi", "480"),
+            ...hadith("ibnmajah", "1383"),
+            shamelaPage("kalimTayyib", "p. 56", 43),
+            shamelaPage("tuhfatDhakirin", "p. 206", 202),
+            shamelaPage("adhkar", "p. 229", 295),
+            ...hadith("riyadussalihin", "717"),
+            ...hadith("hisn", "74"),
+          ),
+          ...partial(...occasion(shamelaPage("wabilSayyib", "p. 293", 340))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -134,6 +152,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: istikharah,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ",
@@ -168,6 +187,12 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...occasion(
+            ...hadith("tirmidhi", "480"),
+            ...hadith("bukhari", "6382"),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -204,6 +229,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...occasion(...hadith("bukhari", "1166"))),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -243,6 +269,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("bukhari", "6382", "6311")),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّ عِلْمَ الْغَيْبِ عِنْدَكَ",
@@ -312,6 +339,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: closingSalawatAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic: "وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ",

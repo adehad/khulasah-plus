@@ -1,3 +1,4 @@
+import { hadith, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -5,6 +6,7 @@ export default [
     title: "Aqidah of Shaykh Ali ibn Abu Bakr as-Sakran",
     entries: [
       new DhikrModel({
+        citations: partial(...hadith("muslim", "8a")),
         entries: [
           new DhikrEntryModel({
             arabic: "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
@@ -85,6 +87,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("tirmidhi", "3577"),
+          ...hadith("bukhari", "6307"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
@@ -96,6 +102,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("ibnmajah", "4252")),
         entries: [
           new DhikrEntryModel({
             arabic: "نَدِمْتُ مِنْ كُلِّ شَرٍّ",
@@ -105,6 +112,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("bukhari", "3435")),
         entries: [
           new DhikrEntryModel({
             arabic: "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
@@ -175,6 +183,11 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("ihya", "4/508", 1667),
+          shamelaPage("tabaraniDua", "p. 131", 357),
+          ...hadith("muslim", "234b"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",

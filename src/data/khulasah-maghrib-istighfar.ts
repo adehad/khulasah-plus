@@ -1,3 +1,7 @@
+import {
+  istighfarForBelievers,
+  istighfarHayyQayyum,
+} from "@/data/shared/hadith";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -6,6 +10,7 @@ export default [
     entries: [
       new DhikrModel({
         repeat: 27,
+        citations: istighfarHayyQayyum,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -28,6 +33,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: istighfarForBelievers,
         entries: [
           new DhikrEntryModel({
             arabic: "أَسْتَغْفِرُ اللَّهَ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ",

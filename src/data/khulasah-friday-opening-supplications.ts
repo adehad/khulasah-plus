@@ -1,3 +1,7 @@
+import {
+  greatestNameInBaqarah163,
+  kursiOtherTimes,
+} from "@/data/shared/hadith";
 import { falaq, fatihah, ikhlas, nas } from "@/data/shared/quran";
 import {
   baqarah_1,
@@ -15,6 +19,7 @@ import {
   imran_26,
   imran_27,
 } from "@/data/shared/quran-partial";
+import { hadith, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -32,6 +37,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("darimi", "4/2131", 4703),
+          shamelaPage("tabaraniKabir", "9/137", 10717),
+        ),
         entries: [
           baqarah_1(),
           baqarah_2(),
@@ -41,9 +50,11 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: greatestNameInBaqarah163,
         entries: [baqarah_163()],
       }),
       new DhikrModel({
+        citations: [shamelaPage("nawadirUsul", "3/267", 987)],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -67,12 +78,21 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: kursiOtherTimes,
         entries: [baqarah_255()],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("bukhari", "4008"),
+          ...hadith("muslim", "806", "125"),
+        ),
         entries: [baqarah_284(), baqarah_285(), baqarah_286_verse()],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("tabaraniKabir", "10/199", 12454),
+          ...hadith("ahmad", "1421"),
+        ),
         entries: [
           imran_18(),
           new DhikrEntryModel({
@@ -101,9 +121,15 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("ibnSunni", "p. 111", 237)),
         entries: [imran_19(), imran_26(), imran_27()],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("tabaraniKabir", "20/159", 20949),
+          shamelaPage("tabaraniKabir", "20/154", 20937),
+          ...hadith("muslim", "2713a"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "رَحْمَٰنَ الدُّنْيَا وَالْآخِرَةِ وَرَحِيمَهُمَا",

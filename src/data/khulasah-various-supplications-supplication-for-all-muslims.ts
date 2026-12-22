@@ -1,3 +1,4 @@
+import { hadith, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -5,6 +6,10 @@ export default [
     title: "Supplication For All Muslims",
     entries: [
       new DhikrModel({
+        citations: partial(
+          shamelaPage("dawatKabir", "1/558", 466),
+          ...hadith("muslim", "2732b"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "يَا رَبَّ الْعَالَمِيْنَ يَا أَكْرَمَ الْأَكْرَمِينَ",

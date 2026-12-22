@@ -1,3 +1,4 @@
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -5,6 +6,21 @@ export default [
     title: "Supplication After Ablution",
     entries: [
       new DhikrModel({
+        citations: [
+          ...occasion(
+            shamelaPage("wabilSayyib", "p. 383", 430),
+            shamelaPage("adhkar", "p. 72", 87),
+            shamelaPage("tuhfatDhakirin", "p. 147", 143),
+          ),
+          ...partial(
+            ...occasion(
+              ...hadith("muslim", "234b"),
+              shamelaPage("nasaiKubra", "9/37", 13542),
+              ...hadith("riyadussalihin", "1032"),
+              ...hadith("hisn", "13"),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
@@ -29,6 +45,19 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(shamelaPage("muqaddimaHadramiyya", "p. 32", 13)),
+          ...partial(
+            ...occasion(
+              ...hadith("tirmidhi", "55"),
+              shamelaPage("wabilSayyib", "p. 382", 429),
+              shamelaPage("adhkar", "p. 72", 87),
+              ...hadith("hisn", "14"),
+              ...hadith("riyadussalihin", "1032"),
+              shamelaPage("tuhfatDhakirin", "p. 147", 143),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:

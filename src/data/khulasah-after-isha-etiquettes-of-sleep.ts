@@ -1,4 +1,6 @@
+import { saveFromPunishment } from "@/data/shared/hadith";
 import { falaq, ikhlas, kafirun, nas } from "@/data/shared/quran";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -9,6 +11,18 @@ export default [
       new DhikrModel({
         instruction:
           "Perform ablution. Come to your bed. Beat the dust off it (3 times). Lie on your right side facing the qibla, with a pure heart, free of deceit and malice, and say repentantly:",
+        citations: partial(
+          ...occasion(
+            ...hadith("bukhari", "6320"),
+            ...hadith("tirmidhi", "3401"),
+            ...hadith("riyadussalihin", "1460"),
+            shamelaPage("adhkar", "p. 176", 223),
+            shamelaPage("tuhfatDhakirin", "p. 128", 124),
+            ...hadith("hisn", "102"),
+            shamelaPage("kalimTayyib", "p. 27", 14),
+            shamelaPage("wabilSayyib", "p. 249", 296),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي",
@@ -41,6 +55,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: saveFromPunishment,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
@@ -51,6 +66,19 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...occasion(
+            ...hadith("muslim", "2713a"),
+            ...hadith("abudawud", "5051"),
+            ...hadith("bukhari", "6324"),
+            shamelaPage("ihya", "1/327", 327),
+            shamelaPage("wabilSayyib", "p. 253", 300),
+            shamelaPage("kalimTayyib", "p. 30", 17),
+            ...hadith("hisn", "107"),
+            shamelaPage("tuhfatDhakirin", "p. 134", 130),
+            shamelaPage("adhkar", "p. 180", 227),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بِاسْمِكَ أَحْيَا وَأَمُوتُ",
@@ -99,6 +127,18 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...occasion(
+            ...hadith("muslim", "2712"),
+            ...hadith("bukhari", "6320"),
+            shamelaPage("ihya", "1/327", 327),
+            shamelaPage("wabilSayyib", "p. 252", 299),
+            shamelaPage("tuhfatDhakirin", "p. 132", 128),
+            shamelaPage("adhkar", "p. 183", 230),
+            shamelaPage("kalimTayyib", "p. 29", 16),
+            ...hadith("hisn", "103"),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ أَنْتَ خَلَقْتَ نَفْسِي وَأَنْتَ تَتَوَفَّاهَا",
@@ -126,6 +166,13 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(...occasion(shamelaPage("ihya", "1/327", 327))),
+          ...partial(
+            shamelaPage("firdaws", "1/495", 491),
+            ...hadith("abudawud", "5074"),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ",
@@ -179,6 +226,16 @@ export default [
       nas(),
       new DhikrModel({
         repeat: 3,
+        citations: partial(
+          ...occasion(
+            ...hadith("tirmidhi", "3397"),
+            ...hadith("bukhari", "6318"),
+            ...hadith("muslim", "2727a"),
+            shamelaPage("wabilSayyib", "p. 252", 299),
+            shamelaPage("ihya", "1/311", 311),
+            shamelaPage("kalimTayyib", "p. 29", 16),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ اللَّهِ",
@@ -210,6 +267,7 @@ export default [
       }),
       new DhikrModel({
         instruction: "Then place your right hand under your cheek and say:",
+        citations: saveFromPunishment,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
@@ -223,6 +281,24 @@ export default [
       kafirun(1, "Then recite Sūrah al-Kāfirūn."),
       new DhikrModel({
         instruction: "Let the last thing you say be:",
+        citations: [
+          ...occasion(
+            ...hadith("bukhari", "6313"),
+            ...hadith("tirmidhi", "3394"),
+            shamelaPage("adhkar", "p. 178", 225),
+            ...hadith("riyadussalihin", "813"),
+            shamelaPage("kalimTayyib", "p. 30", 17),
+            ...hadith("hisn", "111"),
+            shamelaPage("ihya", "1/327", 327),
+          ),
+          ...partial(
+            ...occasion(
+              ...hadith("bukhari", "6311"),
+              ...hadith("muslim", "2710a"),
+              shamelaPage("wabilSayyib", "p. 253", 300),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ",

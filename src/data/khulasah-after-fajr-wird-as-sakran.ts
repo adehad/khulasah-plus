@@ -11,6 +11,7 @@ import {
   saffat_181,
   saffat_182,
 } from "@/data/shared/quran-partial";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -20,6 +21,7 @@ export default [
       "Wird of Imam Abu Bakr as-Sakran bin Shaykh Abdur Rahman as-Saqqaf",
     entries: [
       new DhikrModel({
+        citations: partial(...hadith("bukhari", "5736")),
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ. اللَّهُمَّ إِنِّي احْتَطْتُ بِدَرْبِ اللَّهِ",
@@ -69,6 +71,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(...occasion(...hadith("hisn", "75"))),
+          ...partial(...hadith("bukhari", "2311"), ...hadith("muslim", "810")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سُورٌ سُورٌ سُورٌ، وَآيَةُ",
@@ -117,6 +123,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("hayatHayawan", "2/537", 1053)),
         entries: [
           new DhikrEntryModel({
             arabic: "مِنْ عَدُوِّنَا وَعَدُوِّ اللَّهِ مِنْ سَاقِ عَرْشِ اللَّهِ",
@@ -221,6 +228,15 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(
+            ...occasion(
+              shamelaPage("abdIbnHumayd", "2/108", 469),
+              shamelaPage("tuhfatDhakirin", "p. 186", 182),
+            ),
+          ),
+          ...partial(...hadith("muslim", "2726a")),
+        ],
         entries: [
           saffat_180(),
           saffat_181(),

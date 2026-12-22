@@ -1,3 +1,14 @@
+import {
+  adadaKhalqih,
+  adadaKhalqihEveryMoment,
+  bestRemembrance,
+  greatestNameInBaqarah163,
+  hawqalah,
+  istighfarAfterPrayer,
+  kursiAfterPrayer,
+  saffatAfterPrayer,
+  twoTestimonies,
+} from "@/data/shared/hadith";
 import { fatihah } from "@/data/shared/quran";
 import {
   baqarah_127,
@@ -9,6 +20,7 @@ import {
   saffat_181,
   saffat_182,
 } from "@/data/shared/quran-partial";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { NavModel } from "@/models/nav";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
@@ -25,6 +37,7 @@ export default [
             repeat: 3,
           }),
         ],
+        citations: istighfarAfterPrayer,
       }),
       new DhikrModel({
         entries: [
@@ -60,6 +73,23 @@ export default [
               "Blessed and Exalted are You, O Possessor of Majesty and Honour.",
           }),
         ],
+        citations: partial(
+          ...occasion(
+            ...hadith("muslim", "591", "592a"),
+            ...hadith("abudawud", "1512"),
+            ...hadith("tirmidhi", "298", "300"),
+            ...hadith("nasai", "1337", "1338"),
+            ...hadith("ibnmajah", "924", "928"),
+            shamelaPage("qutAlQulub", "1/16", 10),
+            shamelaPage("bidayatAlHidayah", "p. 36", 12),
+            shamelaPage("ihya", "1/333", 333),
+            ...hadith("hisn", "66"),
+            shamelaPage("wabilSayyib", "p. 283", 330),
+            ...hadith("riyadussalihin", "1415"),
+            shamelaPage("kalimTayyib", "p. 52", 39),
+            shamelaPage("adhkar", "p. 150", 192),
+          ),
+        ),
       }),
       new DhikrModel({
         entries: [
@@ -72,6 +102,24 @@ export default [
               "O Allāh, none can withhold what You have given, none can give what You have withheld, none can repel what You have decreed, and the wealth of the wealthy is of no benefit against You.",
           }),
         ],
+        citations: [
+          ...occasion(shamelaPage("bidayatAlHidayah", "p. 37", 13)),
+          ...partial(
+            ...occasion(
+              ...hadith("bukhari", "844", "6330", "6615"),
+              ...hadith("muslim", "593a"),
+              ...hadith("abudawud", "1505"),
+              ...hadith("nasai", "1341", "1342"),
+              shamelaPage("abdIbnHumayd", "1/317", 301),
+              ...hadith("riyadussalihin", "1782"),
+              shamelaPage("wabilSayyib", "p. 283", 330),
+              ...hadith("hisn", "67"),
+              shamelaPage("tuhfatDhakirin", "p. 177", 173),
+              shamelaPage("adhkar", "p. 150", 192),
+              shamelaPage("ihya", "1/334", 334),
+            ),
+          ),
+        ],
       }),
       new DhikrModel({
         entries: [
@@ -83,9 +131,25 @@ export default [
               "O Allāh, help me to remember You, to thank You, and to worship You in the best manner.",
           }),
         ],
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "1522"),
+            ...hadith("adab", "690"),
+            ...hadith("riyadussalihin", "384"),
+            shamelaPage("wabilSayyib", "p. 165", 214),
+            shamelaPage("kalimTayyib", "p. 55", 42),
+            shamelaPage("adhkar", "p. 154", 196),
+            shamelaPage("tuhfatDhakirin", "p. 184", 180),
+          ),
+          ...hadith("nasai", "1303"),
+        ],
       }),
       new DhikrModel({
         repeat: 3,
+        citations: partial(
+          ...hadith("bukhari", "3364"),
+          ...hadith("abudawud", "969"),
+        ),
         entries: [baqarah_127(), baqarah_128()],
       }),
       new DhikrModel({
@@ -109,9 +173,11 @@ export default [
               "to the number of His creation, the extent of His good pleasure, the weight of His Throne, and the ink of His words.",
           }),
         ],
+        citations: adadaKhalqih,
       }),
       new DhikrModel({
         entries: [saffat_180(), saffat_181(), saffat_182()],
+        citations: saffatAfterPrayer,
       }),
       new DhikrModel({
         entries: [
@@ -123,6 +189,7 @@ export default [
               "At every moment, forever, to the number of His creation, the extent of His good pleasure, the weight of His Throne, and the ink of His words.",
           }),
         ],
+        citations: adadaKhalqihEveryMoment,
       }),
       new DhikrModel({
         instruction:
@@ -138,6 +205,16 @@ export default [
             repeat: 10,
           }),
         ],
+        citations: [
+          ...occasion(
+            ...hadith("tirmidhi", "3474", "3534"),
+            shamelaPage("ahmad", "29/512", 14467),
+            ...hadith("hisn", "72"),
+            shamelaPage("adhkar", "p. 174", 220),
+          ),
+          ...hadith("tirmidhi", "3553"),
+          ...partial(...hadith("bukhari", "6403"), ...hadith("muslim", "2693")),
+        ],
       }),
       new DhikrModel({
         instruction: "If it is morning, one then says:",
@@ -148,6 +225,9 @@ export default [
             translation: "and unto Him is the resurrection.",
           }),
         ],
+        citations: partial(
+          ...occasion(...hadith("abudawud", "5068"), ...hadith("adab", "604")),
+        ),
       }),
       new DhikrModel({
         instruction: "If it is evening, one says:",
@@ -158,6 +238,9 @@ export default [
             translation: "and to Him is the final return.",
           }),
         ],
+        citations: partial(
+          ...occasion(...hadith("ibnmajah", "3868"), ...hadith("adab", "604")),
+        ),
       }),
       new DhikrModel({
         entries: [
@@ -168,6 +251,7 @@ export default [
               "There is no power and no strength except with Allāh, the Most High, the Magnificent.",
           }),
         ],
+        citations: hawqalah,
       }),
       new DhikrModel({
         entries: [
@@ -179,6 +263,7 @@ export default [
               "At every moment, forever, to the number of His creation, the extent of His good pleasure, the weight of His Throne, and the ink of His words.",
           }),
         ],
+        citations: adadaKhalqihEveryMoment,
       }),
       new DhikrModel({
         entries: [
@@ -222,6 +307,13 @@ export default [
               "Glory be to my Lord, the Most High, the Supreme, the Bestower.",
           }),
         ],
+        citations: [
+          ...partial(...occasion(shamelaPage("ianatAlTalibin", "1/215", 209))),
+          ...partial(
+            shamelaPage("ahmad", "27/81", 13021),
+            shamelaPage("hakim", "3/25", 1236),
+          ),
+        ],
       }),
       new DhikrModel({
         entries: [
@@ -233,8 +325,10 @@ export default [
               "To the number of His creation, the extent of His good pleasure, the weight of His Throne, and the ink of His words.",
           }),
         ],
+        citations: adadaKhalqih,
       }),
       new DhikrModel({
+        citations: partial(...hadith("bukhari", "6115")),
         entries: [
           new DhikrEntryModel({
             arabic: "أَعُوْذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
@@ -247,11 +341,14 @@ export default [
       }),
       new DhikrModel({
         entries: [baqarah_163()],
+        citations: greatestNameInBaqarah163,
       }),
       new DhikrModel({
         entries: [baqarah_255()],
+        citations: kursiAfterPrayer,
       }),
       new DhikrModel({
+        citations: [shamelaPage("ihya", "1/318", 318)],
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَكَ يَا عَلِيُّ يَا عَظِيمُ",
@@ -301,6 +398,18 @@ export default [
             translation: "And He has power over all things.",
           }),
         ],
+        citations: partial(
+          ...occasion(
+            ...hadith("bukhari", "843"),
+            ...hadith("muslim", "595a", "597a"),
+            ...hadith("abudawud", "1504"),
+            ...hadith("tirmidhi", "3412"),
+            ...hadith("nasai", "1349"),
+            ...hadith("ibnmajah", "927"),
+            ...hadith("hisn", "72"),
+            shamelaPage("adhkar", "p. 174", 220),
+          ),
+        ),
       }),
       new DhikrModel({
         instruction:
@@ -315,6 +424,10 @@ export default [
               "All praise is for Allāh, Lord of the worlds. O Allāh, bless and grant peace to our master Muḥammad and the family of our master Muḥammad.",
           }),
         ],
+        citations: partial(
+          ...hadith("abudawud", "1481"),
+          ...hadith("tirmidhi", "3477"),
+        ),
       }),
       new DhikrModel({
         instruction:
@@ -375,6 +488,10 @@ export default [
             repeat: 3,
           }),
         ],
+        citations: [
+          ...hadith("tirmidhi", "3577"),
+          ...partial(...hadith("abudawud", "1517")),
+        ],
       }),
       new DhikrModel({
         entries: [
@@ -388,8 +505,10 @@ export default [
             repeat: 4,
           }),
         ],
+        citations: partial(...hadith("tirmidhi", "3473")),
       }),
       new DhikrModel({
+        citations: [shamelaPage("hilyatBashar", "p. 877", 858)],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -412,6 +531,10 @@ export default [
             repeat: 4,
           }),
         ],
+        citations: [
+          ...hadith("tirmidhi", "3430"),
+          ...hadith("ibnmajah", "3794"),
+        ],
       }),
       new DhikrModel({
         entries: [
@@ -422,6 +545,7 @@ export default [
               "And there is no power and no strength except with Allāh, the Most High, the Magnificent.",
           }),
         ],
+        citations: hawqalah,
       }),
       new DhikrModel({
         entries: [
@@ -433,6 +557,7 @@ export default [
               "At every moment, forever, to the number of His creation, the extent of His good pleasure, the weight of His Throne, and the ink of His words.",
           }),
         ],
+        citations: adadaKhalqihEveryMoment,
       }),
       new DhikrModel({
         instruction: "After the Fajr and Maghrib prayers add:",
@@ -444,8 +569,16 @@ export default [
             repeat: 7,
           }),
         ],
+        citations: occasion(
+          ...hadith("abudawud", "5079"),
+          shamelaPage("ahmad", "29/592", 14547),
+        ),
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("bukhari", "2790"),
+          ...hadith("tirmidhi", "2437"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "وَأَسْكِنَّا مَعَ السَّابِقِينَ أَعْلَى فَرَادِيسِ الْجِنَان",
@@ -488,6 +621,7 @@ export default [
       }),
       new DhikrModel({
         entries: [saffat_180(), saffat_181(), saffat_182()],
+        citations: saffatAfterPrayer,
       }),
       new DhikrModel({
         entries: [
@@ -499,6 +633,7 @@ export default [
               "At every moment, forever, to the number of His creation, the extent of His good pleasure, the weight of His Throne, and the ink of His words.",
           }),
         ],
+        citations: adadaKhalqihEveryMoment,
       }),
     ],
   }),
@@ -523,6 +658,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: twoTestimonies,
         entries: [
           new DhikrEntryModel({
             arabic: "لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّه",
@@ -542,6 +678,7 @@ export default [
             repeat: 5,
           }),
         ],
+        citations: bestRemembrance,
       }),
       new DhikrModel({
         entries: [
@@ -554,6 +691,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: twoTestimonies,
         entries: [
           new DhikrEntryModel({
             arabic: "لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",

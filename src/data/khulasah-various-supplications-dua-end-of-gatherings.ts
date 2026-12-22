@@ -3,6 +3,7 @@ import {
   saffat_181,
   saffat_182,
 } from "@/data/shared/quran-partial";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import {
   DhikrEntryModel,
   DhikrModel,
@@ -146,6 +147,10 @@ export default [
     title: "Supplication at the End of Gatherings (of Dhikr) and Lessons (P2)",
     entries: [
       new DhikrModel({
+        citations: partial(
+          ...hadith("tirmidhi", "3502"),
+          ...hadith("bukhari", "4563", "6409"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ اهْدِنَا بِهُدَاك",
@@ -391,6 +396,13 @@ export default [
     title: "Supplication at the End of Gatherings (of Dhikr) and Lessons (P4)",
     entries: [
       new DhikrModel({
+        citations: [
+          ...partial(...occasion(shamelaPage("adhkar", "p. 484", 674))),
+          ...partial(
+            shamelaPage("abdIbnHumayd", "2/108", 469),
+            ...hadith("muslim", "2726a"),
+          ),
+        ],
         entries: [
           saffat_180(),
           saffat_181(),

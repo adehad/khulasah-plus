@@ -1,3 +1,5 @@
+import { duhaBrightness, tasbihAdadaKhalqih } from "@/data/shared/hadith";
+import { hadith, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -12,6 +14,7 @@ export default [
     entries: [
       new DhikrModel({
         repeat: 3,
+        citations: partial(shamelaPage("nafhAlTib", "2/55", 764)),
         entries: [
           new DhikrEntryModel({
             arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
@@ -36,6 +39,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: tasbihAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -60,6 +64,7 @@ export default [
       }),
       new DhikrModel({
         instruction: "Then bring your hands together, saying:",
+        citations: partial(...hadith("adab", "699")),
         entries: [
           new DhikrEntryModel({
             arabic: "ابْسُط عَلَيْنَا الْخَيْرَ وَالرِّزْقَ",
@@ -91,6 +96,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: duhaBrightness,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّ الضُّحَاءَ ضُحَاؤُكَ",
@@ -136,6 +142,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: duhaBrightness,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِن كَانَ رِزْقِي وَأَحْبَابِي وَالْمُسْلِمِينَ أَبَدًا فِي السَّمَاءِ فَأَنْزِلهُ",
@@ -180,6 +187,11 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("nasaiKubra", "9/41", 13556),
+          shamelaPage("ibnSunni", "p. 95", 200),
+          shamelaPage("hakim", "2/9", 623),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
