@@ -1,7 +1,6 @@
 // Shoelace fetches its icons at runtime, so only the ones listed here are copied into the site
 // and precached; an icon missing from this list shows blank, online and off.
 export const SHOELACE_ICONS = [
-  "book",
   "box-arrow-up",
   "chevron-double-down",
   "chevron-down",
@@ -9,11 +8,9 @@ export const SHOELACE_ICONS = [
   "cloud-check-fill",
   "download",
   "gear",
-  "patch-question",
   "pause-fill",
   "play-circle",
   "play-fill",
-  "quote",
   "search",
   "x-lg",
 ];

@@ -1,0 +1,20 @@
+---
+import CitationRow from "./CitationRow.astro";
+
+interface Props {
+  name: string;
+  surah: number;
+  /** One verse, or a range such as "1-7"; left out for a whole surah */
+  verses?: string;
+}
+
+const { name, surah, verses } = Astro.props;
+const url = `https://quran.com/${surah}${verses ? `/${verses}` : ""}`;
+---
+
+<CitationRow icon="book" label="Quran">
+  <span>
+    Surah {name}
+    <a class="source-link" href={url} target="_blank" rel="noopener">({surah}){verses && `:${verses}`}</a>
+  </span>
+</CitationRow>

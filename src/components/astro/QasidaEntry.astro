@@ -1,6 +1,7 @@
 ---
 import { SURAH_NAMES } from "@/data/shared/surah-names";
 import { type QasidaEntryModel, QuranEntryModel } from "@/models/recitation";
+import QuranCitation from "./citations/QuranCitation.astro";
 import VerseEnd from "./VerseEnd.astro";
 
 interface Props {
@@ -28,9 +29,11 @@ const surah = isQuran ? entry.surah : undefined;
   <div class="translit">{entry.translit}{repeatText}</div>
   <div class="translation">{entry.translation}{repeatText}</div>
   {surah && (
-    <kp-footnote type="quran">
-      Surah {SURAH_NAMES.get(surah) ?? `Surah ${surah}`} ({surah}):{(entry as QuranEntryModel).verse}
-    </kp-footnote>
+    <QuranCitation
+      name={SURAH_NAMES.get(surah) ?? `Surah ${surah}`}
+      surah={surah}
+      verses={`${(entry as QuranEntryModel).verse}`}
+    />
   )}
 </div>
 
