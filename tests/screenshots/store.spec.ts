@@ -300,7 +300,7 @@ for (const formFactor of formFactors) {
 
     test("qur'an with its reference", async ({ page }) => {
       await open(page, QURAN_PAGE);
-      const reference = page.locator(".quran-container kp-footnote").last();
+      const reference = page.locator(".quran-container .citation").last();
       await expect(reference).toBeAttached();
       // Closing verses with the reference just above the bottom edge; the
       // page scrolls inside <main>, not the window.

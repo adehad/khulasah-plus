@@ -1,6 +1,7 @@
 ---
 import type { QuranModel } from "@/models/recitation";
 import { repeatDisplay } from "@/utils/repeat";
+import QuranCitation from "./citations/QuranCitation.astro";
 import QuranEntry from "./QuranEntry.astro";
 import RepeatNote from "./RepeatNote.astro";
 
@@ -16,7 +17,7 @@ const elementId = providedId ?? `${index + 1}`;
 const firstVerse = model.entries[0]?.verse;
 const lastVerse = model.entries[model.entries.length - 1]?.verse;
 const { suffix } = repeatDisplay(model.repeat, model.entries.length);
-const verseRange = firstVerse != null ? `:${firstVerse}-${lastVerse}` : "";
+const verses = firstVerse != null ? `${firstVerse}-${lastVerse}` : undefined;
 ---
 
 <div class="quran-container" id={elementId}>
@@ -31,9 +32,7 @@ const verseRange = firstVerse != null ? `:${firstVerse}-${lastVerse}` : "";
       repeatText={i === model.entries.length - 1 ? suffix : ""}
     />
   ))}
-  <kp-footnote type="quran">
-    Surah {model.title} ({model.surah}){verseRange}
-  </kp-footnote>
+  <QuranCitation name={model.title} surah={model.surah} verses={verses} />
 </div>
 
 <style>

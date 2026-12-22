@@ -1,6 +1,6 @@
 /**
  * Canonical surah number → English name mapping.
- * Used by QuranDhikrEntryModel rendering to display surah footnotes.
+ * Used by QuranDhikrEntryModel rendering to display surah citations.
  */
 export const SURAH_NAMES: ReadonlyMap<number, string> = new Map([
   [1, "Al-Fatihah"],
