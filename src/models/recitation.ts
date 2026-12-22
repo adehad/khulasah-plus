@@ -1,3 +1,5 @@
+import type { Citation } from "./citation";
+
 /**
  * Configuration for audio playback associated with a recitation.
  */
@@ -272,21 +274,26 @@ export class DhikrModel extends BaseRecitationModel {
   /** Number of times to repeat the entire dhikr (all entries together) */
   repeat: number;
   entries: (DhikrEntryModel | QuranDhikrEntryModel)[];
+  /** Where the dhikr is found or draws from; the wording there can differ */
+  citations: Citation[];
 
   constructor({
     entries,
     instruction,
     title,
     repeat = 1,
+    citations = [],
   }: {
     entries?: (DhikrEntryModel | QuranDhikrEntryModel)[];
     instruction?: string;
     title?: string;
     repeat?: number;
+    citations?: Citation[];
   }) {
     super(title ?? "", instruction);
     this.entries = entries ?? [];
     this.repeat = repeat;
+    this.citations = citations;
   }
 }
 

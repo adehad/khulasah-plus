@@ -1,0 +1,50 @@
+---
+import CitationMark from "@/components/astro/citations/CitationMark.astro";
+---
+
+<dl>
+  <dt><CitationMark type="occasion" decorative /></dt>
+  <dd>
+    <strong>Gives the occasion.</strong> The source also ties the words to
+    the time or situation where the Khulasah has them, such as after the
+    prayer. Without this mark, the source supports only the words.
+  </dd>
+  <dt><CitationMark type="partial" decorative /></dt>
+  <dd>
+    <strong>Partial match.</strong> The source has some of the words, similar
+    words, or recommends the same practice. A number without this mark leads
+    to the whole wording, give or take small variants. Under a dhikr with
+    several works, this mark shows once the list is open.
+  </dd>
+  <dt><CitationMark type="fabricated" decorative /></dt>
+  <dd>
+    <strong>Graded fabricated.</strong> A hadith scholar judged that the
+    Prophet ﷺ did not say this. The words can still be a good supplication,
+    but do not quote them as a hadith.
+  </dd>
+  <dt class="work-link">Name</dt>
+  <dd>A dotted line leads to the work's entry on this page.</dd>
+  <dt class="source-link">123</dt>
+  <dd>
+    A solid line opens the source: a hadith number on sunnah.com, or a volume
+    and page on shamela.ws. Numbers can differ from printed editions.
+  </dd>
+</dl>
+<p>
+  Works are listed broadly from the soundest down. Weak hadith have no mark,
+  so check the source for a grading.
+</p>
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  dt {
+    align-self: start;
+    text-align: center;
+  }
+</style>

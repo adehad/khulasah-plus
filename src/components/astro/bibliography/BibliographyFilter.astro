@@ -1,0 +1,128 @@
+---
+import InlineIcon from "@/components/astro/InlineIcon.astro";
+---
+
+<search>
+  <div class="filter">
+    <label>
+      <InlineIcon name="search" />
+      <input
+        type="search"
+        aria-label="Search the works"
+        placeholder="Search by title or author"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </label>
+    <div class="scope">
+      <InlineIcon name="funnel" />
+      <span class="scope-name" aria-hidden="true"></span>
+      <select aria-label="Search in" title="Search in">
+        <option value="">Title and author</option>
+        <option value="title">Title</option>
+        <option value="author">Author</option>
+      </select>
+    </div>
+  </div>
+  <p role="status"></p>
+</search>
+
+<script>
+  import "./bibliography-filter";
+</script>
+
+<style>
+  search {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    background-color: var(--sl-color-neutral-0);
+  }
+
+  .filter {
+    display: flex;
+    border: 1px solid var(--sl-color-neutral-500);
+    border-radius: 999px;
+    color: var(--sl-color-neutral-600);
+  }
+
+  .filter:has(input:focus-visible),
+  .scope:has(select:focus-visible) {
+    outline: 2px solid var(--sl-color-primary-600);
+    outline-offset: -2px;
+  }
+
+  label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    padding-inline-start: 1rem;
+  }
+
+  .scope {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 2.75rem;
+    margin: 0.25rem;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+  }
+
+  .scope:hover {
+    background-color: var(--sl-color-neutral-100);
+  }
+
+  .scope:has(.scope-name:not(:empty)) {
+    background-color: var(--sl-color-primary-100);
+    color: var(--sl-color-neutral-900);
+  }
+
+  .scope-name {
+    font-size: 0.85em;
+  }
+
+  .scope-name:empty {
+    display: none;
+  }
+
+  /* Invisible over the icon, so a tap opens the device's own menu */
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  option {
+    background-color: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    background: none;
+    color: var(--sl-color-neutral-900);
+    outline: none;
+  }
+
+  [role="status"] {
+    padding: 0 1rem;
+    color: var(--sl-color-neutral-600);
+    font-size: 0.85em;
+  }
+
+  :global(::highlight(filter-match)) {
+    background-color: var(--sl-color-primary-200);
+  }
+</style>

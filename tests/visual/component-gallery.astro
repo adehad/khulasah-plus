@@ -1,6 +1,7 @@
 ---
 import ContentRenderer from "@/components/astro/ContentRenderer.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { fabricated, hadith, partial, shamelaPage } from "@/models/citation";
 import { NavModel } from "@/models/nav";
 import {
   DhikrEntryModel,
@@ -43,6 +44,12 @@ const dhikr = new DhikrModel({
   title: "Tasbih",
   instruction: "Recite after the prayer",
   repeat: 100,
+  citations: [
+    ...hadith("bukhari", "843"),
+    ...partial(...hadith("muslim", "595a", "597a")),
+    ...hadith("abudawud", "1504"),
+    ...fabricated(shamelaPage("ahmad", "29/512", 14467)),
+  ],
   entries: [
     new DhikrEntryModel({
       arabic: "سُبْحَانَ ٱللَّٰهِ",

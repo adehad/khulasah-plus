@@ -1,5 +1,6 @@
 ---
 import type { ContentModel } from "@/config/content-loader";
+import { BibliographyModel } from "@/models/bibliography";
 import { FavouritesModel } from "@/models/favourites";
 import { NavModel } from "@/models/nav";
 import {
@@ -9,6 +10,7 @@ import {
   QuranModel,
   WirdModel,
 } from "@/models/recitation";
+import BibliographySection from "./bibliography/BibliographySection.astro";
 import DhikrSection from "./DhikrSection.astro";
 import ExpandSection from "./ExpandSection.astro";
 import FavouritesSection from "./FavouritesSection.astro";
@@ -46,6 +48,9 @@ const { items, pagePath } = Astro.props;
   }
   if (item instanceof FavouritesModel) {
     return <FavouritesSection />;
+  }
+  if (item instanceof BibliographyModel) {
+    return <BibliographySection />;
   }
   throw new Error(`ContentRenderer: unhandled model type "${item?.constructor?.name}"`);
 })}

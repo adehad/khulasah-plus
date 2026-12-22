@@ -293,12 +293,17 @@ kp-sticky-button[variant="verse"] + * > kp-favourite-star.number-star {
   --number-height: var(--kp-verse-number-height);
 }
 
-/*
- * Marks the home page's Favourites tile from here rather than through a NavModel icon option, which keeps
- * NavModel and NavGrid untouched while a sibling change reworks navigation.
- */
-a.nav-button[href$="/favourites"]::before {
-  content: "★";
-  margin-inline-end: 0.4em;
-  color: var(--kp-favourite-color);
+/* The two links of a citation: a dotted line stays in the app, a solid one opens the source */
+.work-link,
+.source-link {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.work-link {
+  text-decoration-style: dotted;
+}
+
+.source-link {
+  color: var(--sl-color-primary-700);
 }

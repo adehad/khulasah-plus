@@ -1,0 +1,32 @@
+---
+import { type SourceId, sourceOf } from "@/data/shared/sources";
+import type { Citation } from "@/models/citation";
+import { resolveBasePath } from "@/utils/paths";
+import CitationMark from "./CitationMark.astro";
+
+interface Props {
+  source: SourceId;
+  /** Citations of this one source */
+  citations: Citation[];
+}
+
+const { source, citations } = Astro.props;
+---
+
+<span>
+  <a class="work-link" href={resolveBasePath(`/bibliography/#${source}`)}>{sourceOf(source).name}</a>
+  {citations.map(({ ref, url, occasion, partial, fabricated }, i) => (
+    <span class="reference">
+      {occasion && <CitationMark type="occasion" />}
+      {fabricated && <CitationMark type="fabricated" />}
+      {partial && <CitationMark type="partial" />}
+      <Fragment><a class="source-link" href={url} target="_blank" rel="noopener">{ref}</a>{i < citations.length - 1 && ","}</Fragment>
+    </span>
+  ))}
+</span>
+
+<style>
+  .reference {
+    white-space: nowrap;
+  }
+</style>

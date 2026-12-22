@@ -1,0 +1,79 @@
+---
+import InlineIcon from "@/components/astro/InlineIcon.astro";
+import { sourceOf } from "@/data/shared/sources";
+import { type Citation, rankCitations } from "@/models/citation";
+import CitationMark from "./CitationMark.astro";
+import CitationRow from "./CitationRow.astro";
+import CitedWork from "./CitedWork.astro";
+
+interface Props {
+  citations: Citation[];
+}
+
+const { citations } = Astro.props;
+const works = [
+  ...Map.groupBy(rankCitations(citations), (citation) => citation.source),
+];
+const others = works.length - 1;
+const onlyFabricated = citations.every((citation) => citation.fabricated);
+---
+
+<CitationRow icon="books" label="Sources">
+  {others === 0 ? (
+    <div><CitedWork source={works[0][0]} citations={works[0][1]} /></div>
+  ) : (
+    <details>
+      <summary>
+        {onlyFabricated && <CitationMark type="fabricated" />}
+        {sourceOf(works[0][0]).name}
+        <span class="count" aria-label={`and ${others} more ${others === 1 ? "work" : "works"}`}>+{others}</span>
+        <InlineIcon name="chevron-down" size="0.7em" class="chevron" />
+      </summary>
+      <ul>
+        {works.map(([source, group]) => (
+          <li><CitedWork source={source} citations={group} /></li>
+        ))}
+      </ul>
+    </details>
+  )}
+</CitationRow>
+
+<style>
+  details {
+    flex: 1;
+  }
+
+  summary {
+    width: fit-content;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .count {
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background-color: var(--sl-color-primary-100);
+  }
+
+  summary:hover .count {
+    background-color: var(--sl-color-primary-200);
+  }
+
+  summary :global(.chevron) {
+    transition: transform 0.2s ease;
+  }
+
+  details[open] summary :global(.chevron) {
+    transform: rotate(180deg);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

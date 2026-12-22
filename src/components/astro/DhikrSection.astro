@@ -8,6 +8,7 @@ import {
 } from "@/models/recitation";
 import { repeatDisplay } from "@/utils/repeat";
 import DhikrEntry from "./DhikrEntry.astro";
+import HadithCitation from "./citations/HadithCitation.astro";
 import QuranEntry from "./QuranEntry.astro";
 import RepeatNote from "./RepeatNote.astro";
 
@@ -65,6 +66,9 @@ const makeKey = (suffix?: number) => {
       />
     );
   })}
+  {model.citations.length > 0 && (
+    <HadithCitation citations={model.citations} />
+  )}
   {showModelCounter && (
     <kp-dhikr-counter
       target={modelRepeat}
