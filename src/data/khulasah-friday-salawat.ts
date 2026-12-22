@@ -1,4 +1,6 @@
+import { salawatTahannun, tasbihAdadaKhalqih } from "@/data/shared/hadith";
 import { ahzab_56_verse } from "@/data/shared/quran-partial";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -6,6 +8,7 @@ export default [
     title: "Ṣalātul Ibrāhīmiyya",
     entries: [
       new DhikrModel({
+        citations: partial(shamelaPage("shifa", "2/72", 455)),
         entries: [
           ahzab_56_verse(),
           new DhikrEntryModel({
@@ -16,6 +19,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [...hadith("bukhari", "3370"), ...hadith("ibnmajah", "906")],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -28,6 +32,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: hadith("bukhari", "3370"),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -40,6 +45,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("adab", "641")),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -52,6 +58,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: salawatTahannun,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -64,6 +71,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: salawatTahannun,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -76,6 +84,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: tasbihAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -217,6 +226,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: tasbihAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic: "عَدَدَ خَلقِكَ وَرِضَى نَفْسِكَ وَزِنَةَ عَرْشِكَ وَمِدَادَ كَلِمَاتِكَ",
@@ -260,6 +270,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: tasbihAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic: "عَدَدَ خَلقِكَ وَرِضَى نَفْسِكَ وَزِنَةَ عَرْشِكَ وَمِدَادَ كَلِمَاتِكَ",
@@ -299,6 +310,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: tasbihAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic: "عَدَدَ خَلقِكَ وَرِضَى نَفْسِكَ وَزِنَةَ عَرْشِكَ وَمِدَادَ كَلِمَاتِكَ",
@@ -322,6 +334,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: tasbihAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -334,6 +347,12 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...occasion(
+            shamelaPage("qutAlQulub", "1/121", 115),
+            shamelaPage("mughniIraqi", "p. 220", 570),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -355,6 +374,10 @@ export default [
     entries: [
       new DhikrModel({
         repeat: 7,
+        citations: [
+          ...partial(...occasion(shamelaPage("qutAlQulub", "1/121", 115))),
+          ...partial(...hadith("bukhari", "614")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ وَكَرِّمْ",

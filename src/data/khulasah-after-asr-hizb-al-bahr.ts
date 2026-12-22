@@ -16,6 +16,7 @@ import {
   ya_sin_66_67,
   yusuf_64,
 } from "@/data/shared/quran-partial";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 const hizbAlBahrContent = [
@@ -25,6 +26,10 @@ const hizbAlBahrContent = [
       "Ḥizb al-Baḥr (Litany of the Sea) of Sayyidi Abul Ḥasan al-Shādhilī",
     entries: [
       new DhikrModel({
+        citations: [
+          shamelaPage("safadiWafi", "21/142", 5888),
+          ...partial(shamelaPage("rihlaIbnBattuta", "1/189", 166)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
@@ -72,6 +77,10 @@ const hizbAlBahrContent = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          shamelaPage("rihlaIbnBattuta", "1/189", 166),
+          ...partial(...hadith("muslim", "1342")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "فَثَبِّتْنَا وَانْصُرْنَا وَسَخِّرْ لَنَا هَذَا الْبَحْرَ كَمَا سَخَّرْتَ الْبَحْرَ لِمُوسَى",
@@ -208,6 +217,11 @@ const hizbAlBahrContent = [
       ya_sin_66_67(1, "", false),
       ya_sin_1_9(1, "", false),
       new DhikrModel({
+        citations: [
+          ...hadith("muslim", "1777"),
+          shamelaPage("ahmad", "4/487", 1997),
+          shamelaPage("rihlaIbnBattuta", "1/190", 167),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "شَاهَتِ الْوُجُوهُ",
@@ -222,6 +236,10 @@ const hizbAlBahrContent = [
       shura_1_2(1, "", false),
       rahman_19_20(1, "", false),
       new DhikrModel({
+        citations: partial(
+          ...hadith("abudawud", "2597"),
+          ...hadith("tirmidhi", "1682"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "حمٓ",
@@ -239,6 +257,7 @@ const hizbAlBahrContent = [
       }),
       ghafir_1_3(1, "", false),
       new DhikrModel({
+        citations: [shamelaPage("safadiWafi", "21/143", 5889)],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ اللَّهِ بَابُنَا",
@@ -269,6 +288,7 @@ const hizbAlBahrContent = [
       }),
       baqarah_137(1, "", false),
       new DhikrModel({
+        citations: [shamelaPage("rihlaIbnBattuta", "1/190", 167)],
         entries: [
           new DhikrEntryModel({
             arabic: "سَتْرُ الْعَرْشِ مَسْبُولٌ عَلَيْنَا",
@@ -292,6 +312,21 @@ const hizbAlBahrContent = [
       a_raf_196(1, "", false),
       tawbah_129_section(1, "", false),
       new DhikrModel({
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("abudawud", "5088"),
+              ...hadith("tirmidhi", "3388"),
+              shamelaPage("tuhfatDhakirin", "p. 94", 90),
+              ...hadith("riyadussalihin", "1457"),
+              ...hadith("hisn", "86"),
+              shamelaPage("kalimTayyib", "p. 23", 10),
+              shamelaPage("wabilSayyib", "p. 243", 290),
+              shamelaPage("adhkar", "p. 160", 203),
+            ),
+          ),
+          ...partial(...hadith("bukhari", "6409")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -316,6 +351,10 @@ const hizbAlBahrContent = [
         "Ayatul Kursi - it is better if it is read in one breath",
       ),
       new DhikrModel({
+        citations: partial(
+          ...hadith("muslim", "2708a"),
+          ...hadith("tirmidhi", "3502"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "يَا اللَّهُ يَا نُورُ يَا حَقُّ يَا مُبِينُ",

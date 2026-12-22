@@ -1,3 +1,4 @@
+import { hadith, partial } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -5,6 +6,10 @@ export default [
     title: "The Objectives for Learning and Teaching by Imām al-Ḥaddād",
     entries: [
       new DhikrModel({
+        citations: partial(
+          ...hadith("muslim", "2674", "1893a"),
+          ...hadith("bukhari", "1"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِين",

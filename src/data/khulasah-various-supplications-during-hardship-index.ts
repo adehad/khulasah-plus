@@ -1,4 +1,6 @@
+import { latifanBiKhalqih } from "@/data/shared/hadith";
 import { imran_147 } from "@/data/shared/quran-partial";
+import { occasion, partial, shamelaPage } from "@/models/citation";
 import { NavModel } from "@/models/nav";
 import {
   DhikrEntryModel,
@@ -126,6 +128,7 @@ export const duringHardshipContent = [
     entries: [
       new DhikrModel({
         repeat: 3,
+        citations: latifanBiKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic: "يَا لَطِيفًا بِخَلْقِه",
@@ -158,6 +161,9 @@ export const duringHardshipContent = [
       }),
       new DhikrModel({
         repeat: 3,
+        citations: partial(
+          ...occasion(shamelaPage("nuzhatMajalis", "2/169", 382)),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "يَا لَطِيفًا لَمْ يَزَلْ",
@@ -183,6 +189,7 @@ export const duringHardshipContent = [
         ],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("hakim", "3/117", 1328)),
         entries: [
           new DhikrEntryModel({
             arabic: "يَا أَرْحَمَ ٱلرَّٰحِمِينَ",
@@ -209,6 +216,7 @@ export const duringHardshipContent = [
       }),
       new DhikrModel({
         repeat: 4,
+        citations: partial(shamelaPage("tabaraniAwsat", "2/61", 1265)),
         entries: [
           new DhikrEntryModel({
             arabic: "يَا لَطِيفُ الْطُفْ بِنَا فِي تَيْسِيرِ كُلِّ عَسِير",

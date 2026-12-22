@@ -1,3 +1,9 @@
+import {
+  beautifyWithAfiyah,
+  entrustToAllah,
+  servantAndMessengerSalawat,
+} from "@/data/shared/hadith";
+import { partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -60,6 +66,7 @@ export default [
     title: "Imam al-Haddad's Dua after Surah Yasin",
     entries: [
       new DhikrModel({
+        citations: entrustToAllah,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -100,6 +107,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: beautifyWithAfiyah,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ جَمِّلنَا بِالْعَافِيَةِ وَالسَّلَامَةِ",
@@ -120,6 +128,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("musnadShamiyyin", "3/234", 2936),
+          shamelaPage("majmaAlZawaid", "10/210", 3272),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -148,6 +160,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: servantAndMessengerSalawat,
         entries: [
           new DhikrEntryModel({
             arabic:

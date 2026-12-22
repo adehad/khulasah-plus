@@ -1,4 +1,10 @@
 import {
+  adadaKhalqih,
+  fourPhrases,
+  kursiOtherTimes,
+  rightOfThoseWhoAsk,
+} from "@/data/shared/hadith";
+import {
   baqarah_ayat_al_kursi,
   fatihah,
   ikhlas,
@@ -20,6 +26,13 @@ import {
   zukhruf_14,
   zumar_67,
 } from "@/data/shared/quran-partial";
+import {
+  fabricated,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -29,6 +42,12 @@ export default [
       new DhikrModel({
         instruction:
           "Before departure for travel, a person should pray two rak‛āt. In the first cycle he should recite Sūrah al-Fātiḥah, followed by Sūrah al-Kāfirūn, and in the second cycle he should recite Sūrah al-Fātiḥah, followed by Sūrah al-Ikhlāṣ. After the prayer, he should raise his hands and supplicate to Allāh with absolute sincerity and a truthful intention, saying:",
+        citations: partial(
+          ...occasion(
+            ...hadith("muslim", "1342"),
+            ...hadith("tirmidhi", "3438"),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "الْحَمْدُ لِلَّهِ",
@@ -143,6 +162,18 @@ export default [
       new DhikrModel({
         instruction:
           "When you intend to leave from the door of your house, say:",
+        citations: partial(
+          ...occasion(
+            ...hadith("abudawud", "5095", "5094"),
+            ...hadith("tirmidhi", "3427"),
+            shamelaPage("wabilSayyib", "p. 261", 308),
+            ...hadith("riyadussalihin", "82"),
+            shamelaPage("kalimTayyib", "p. 37", 24),
+            shamelaPage("adhkar", "p. 62", 69),
+            ...hadith("hisn", "17"),
+            shamelaPage("ihya", "1/323", 323),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ اللَّهِ",
@@ -188,6 +219,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: rightOfThoseWhoAsk,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِحَقِّ السَّائِلِينَ عَلَيْكَ",
@@ -243,6 +275,7 @@ export default [
       new DhikrModel({
         instruction:
           "When leaving the house say the following (supplication) which has been proven as protection:",
+        citations: partial(...occasion(shamelaPage("qutAlQulub", "1/81", 75))),
         entries: [
           new DhikrEntryModel({
             arabic: "بِاسْمِكَ اللَّهُمَّ خَرَجْنَا",
@@ -274,10 +307,12 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: kursiOtherTimes,
         entries: [baqarah_255()],
       }),
       new DhikrModel({
         instruction: "When the supplicant walks, he/she says:",
+        citations: partial(...occasion(shamelaPage("abuYala", "4/469", 2428))),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بِكَ انْتَشَرتُ",
@@ -325,6 +360,13 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(
+            shamelaPage("kamilIbnAdi", "6/123", 2794),
+            shamelaPage("adhkar", "p. 370", 497),
+          ),
+          ...partial(...hadith("tirmidhi", "3444")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -342,6 +384,7 @@ export default [
       }),
       new DhikrModel({
         instruction: "When the supplicant is being transported, he/she says:",
+        citations: partial(...hadith("abudawud", "5095", "5075")),
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ اللَّهِ وَبِاللَّهِ وَاللَّهُ أَكْبَر",
@@ -372,9 +415,20 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: occasion(
+          ...hadith("muslim", "1342"),
+          ...hadith("tirmidhi", "3446"),
+          shamelaPage("adhkar", "p. 373", 502),
+          shamelaPage("kalimTayyib", "p. 76", 63),
+          shamelaPage("tuhfatDhakirin", "p. 235", 231),
+          ...hadith("hisn", "206"),
+          shamelaPage("wabilSayyib", "p. 331", 378),
+          ...hadith("riyadussalihin", "972"),
+        ),
         entries: [zukhruf_13(), zukhruf_14()],
       }),
       new DhikrModel({
+        citations: partial(...hadith("bukhari", "6315")),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي وَجَّهتُ وَجْهِي إِلَيْكَ",
@@ -401,6 +455,7 @@ export default [
       }),
       new DhikrModel({
         instruction: "When the supplicant sits in his transport, he/she says:",
+        citations: fourPhrases,
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
@@ -416,6 +471,7 @@ export default [
         entries: [a_raf_43()],
       }),
       new DhikrModel({
+        citations: partial(...occasion(shamelaPage("ihya", "1/247", 247))),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -428,14 +484,36 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: fabricated(
+          ...occasion(
+            shamelaPage("ibnSunni", "p. 449", 956),
+            shamelaPage("adhkar", "p. 375", 505),
+            shamelaPage("tuhfatDhakirin", "p. 240", 236),
+          ),
+        ),
         entries: [zumar_67()],
       }),
       new DhikrModel({
         instruction:
           "The one riding in a car, plane or ship adds: Ibn ‛Abbās, may Allāh be pleased with them, said regarding it: (whosoever says it, and drowns, then his blood money is my responsibility).",
+        citations: partial(
+          ...occasion(
+            ...hadith("muslim", "1342"),
+            ...hadith("tirmidhi", "3446"),
+            shamelaPage("tabaraniDua", "p. 255", 846),
+            shamelaPage("adhkar", "p. 373", 502),
+            shamelaPage("tuhfatDhakirin", "p. 235", 231),
+            ...hadith("hisn", "206"),
+            shamelaPage("wabilSayyib", "p. 331", 378),
+            ...hadith("riyadussalihin", "972"),
+          ),
+        ),
         entries: [hud_41(), zukhruf_13(), zukhruf_14()],
       }),
       new DhikrModel({
+        citations: partial(
+          ...occasion(shamelaPage("bahrMadid", "2/462", 1053)),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ اللَّهِ",
@@ -480,6 +558,16 @@ export default [
         entries: [mursalat_23()],
       }),
       new DhikrModel({
+        citations: occasion(
+          ...hadith("abudawud", "2602"),
+          ...hadith("tirmidhi", "3446"),
+          ...hadith("riyadussalihin", "974"),
+          shamelaPage("wabilSayyib", "p. 331", 378),
+          shamelaPage("adhkar", "p. 373", 502),
+          shamelaPage("tuhfatDhakirin", "p. 235", 231),
+          shamelaPage("kalimTayyib", "p. 76", 63),
+          ...hadith("hisn", "206"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "الْحَمْدُ لِلَّهِ",
@@ -579,6 +667,7 @@ export default [
       new DhikrModel({
         instruction:
           "Then repeat the supplication for fending off grief as follows:",
+        citations: [...hadith("muslim", "2730a"), ...hadith("bukhari", "6346")],
         entries: [
           new DhikrEntryModel({
             arabic: "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيم",
@@ -603,6 +692,7 @@ export default [
       }),
       new DhikrModel({
         instruction: "After completing this, the supplicant says:",
+        citations: adadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic: "عَدَدَ خَلقِهِ وَرِضَى نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ",
@@ -627,6 +717,16 @@ export default [
       quraysh(1, "If he fears anyone, he should read Sūrah Quraysh,"),
       new DhikrModel({
         instruction: "and say:",
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("abudawud", "1537"),
+              ...hadith("adab", "707", "708"),
+              shamelaPage("tuhfatDhakirin", "p. 303", 299),
+            ),
+          ),
+          ...partial(...hadith("tirmidhi", "3523")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ",
@@ -672,6 +772,19 @@ export default [
       new DhikrModel({
         instruction:
           "When the supplicant ascends an elevated place, he should say:",
+        citations: [
+          ...occasion(
+            shamelaPage("ahmad", "21/152", 10335),
+            shamelaPage("abuYala", "6/223", 3521),
+            shamelaPage("ibnSunni", "p. 468", 999),
+          ),
+          ...partial(
+            ...occasion(
+              shamelaPage("adhkar", "p. 377", 508),
+              shamelaPage("tuhfatDhakirin", "p. 233", 229),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -689,6 +802,13 @@ export default [
       new DhikrModel({
         instruction:
           "When the supplicant fears forlornness in his travels, he/she says:",
+        citations: [
+          ...occasion(
+            shamelaPage("adhkar", "p. 240", 314),
+            shamelaPage("wabilSayyib", "p. 398", 445),
+          ),
+          ...partial(...occasion(shamelaPage("ibnSunni", "p. 595", 1229))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -702,6 +822,15 @@ export default [
       }),
       new DhikrModel({
         instruction: "When night befalls him, the supplicant says:",
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "2603"),
+            shamelaPage("adhkar", "p. 381", 516),
+            ...hadith("riyadussalihin", "983"),
+            shamelaPage("kalimTayyib", "p. 79", 66),
+          ),
+          ...partial(...occasion(shamelaPage("tuhfatDhakirin", "p. 239", 235))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا أَرْضُ",
@@ -759,6 +888,17 @@ export default [
       new DhikrModel({
         instruction:
           "When the supplicant looks out over their own city or another, then they should read:",
+        citations: partial(
+          ...occasion(
+            ...hadith("bukhari", "1797"),
+            ...hadith("muslim", "1344a"),
+            ...hadith("hisn", "217"),
+            shamelaPage("adhkar", "p. 377", 508),
+            shamelaPage("tuhfatDhakirin", "p. 243", 239),
+            shamelaPage("wabilSayyib", "p. 333", 380),
+            ...hadith("riyadussalihin", "977"),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُ أَكْبَر",
@@ -821,9 +961,21 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("tafsirQurtubi", "12/120", 4610)),
         entries: [mu_minun_29(), isra_80()],
       }),
       new DhikrModel({
+        citations: partial(
+          ...occasion(
+            shamelaPage("hakim", "2/520", 1131),
+            shamelaPage("nasaiKubra", "8/117", 12212),
+            shamelaPage("wabilSayyib", "p. 336", 383),
+            ...hadith("hisn", "208"),
+            shamelaPage("tuhfatDhakirin", "p. 241", 237),
+            shamelaPage("adhkar", "p. 379", 513),
+            shamelaPage("kalimTayyib", "p. 79", 66),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظلَلنَ",
@@ -900,6 +1052,13 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...occasion(
+            shamelaPage("ibnSunni", "p. 474", 1009),
+            shamelaPage("tabaraniAwsat", "5/88", 5021),
+            shamelaPage("adhkar", "p. 379", 513),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ ارْزُقْنَا حَيَاهَا وَجَنَاهَا، وَأَعِذْنَا مِنْ وَبَاهَا",
@@ -911,6 +1070,18 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(
+            shamelaPage("tabaraniAwsat", "5/88", 5021),
+            shamelaPage("tuhfatDhakirin", "p. 242", 238),
+          ),
+          ...partial(
+            ...occasion(
+              shamelaPage("ibnSunni", "p. 474", 1009),
+              shamelaPage("adhkar", "p. 379", 513),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بَارِك لَنَا فِيهَا",
@@ -933,6 +1104,10 @@ export default [
       new DhikrModel({
         instruction:
           "Supplication for entering the house: the supplicant greets the occupants of the house upon entering it, and if no one is present, he says:",
+        citations: [
+          ...partial(...occasion(...hadith("adab", "1055", "1095"))),
+          ...partial(...hadith("bukhari", "831")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
@@ -963,6 +1138,15 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "5096"),
+            shamelaPage("wabilSayyib", "p. 263", 310),
+            shamelaPage("kalimTayyib", "p. 37", 24),
+            shamelaPage("adhkar", "p. 64", 72),
+          ),
+          ...partial(...occasion(...hadith("hisn", "18"))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَولَجِ وَخَيْرَ الْمَخْرَجِ",
@@ -989,6 +1173,9 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...occasion(shamelaPage("tafsirQurtubi", "12/120", 4610)),
+        ),
         entries: [isra_80(), mu_minun_29()],
       }),
       fatihah(
@@ -1000,6 +1187,13 @@ export default [
       new DhikrModel({
         instruction:
           "It is guaranteed for wealth for oneself and their neighbours. When the Prophet, may the blessings and peace of Allāh be upon him, returned from his travels and came to his family, he would say:",
+        citations: [
+          ...occasion(
+            shamelaPage("ahmad", "4/156", 1666),
+            shamelaPage("ibnHibban", "7/412", 7252),
+          ),
+          ...partial(...occasion(shamelaPage("adhkar", "p. 383", 520))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "تَوْبًا تَوْبًا لِرَبِّنَا أَوْبًا، لَا يُغَادِرُ حَوْبًا",

@@ -1,3 +1,4 @@
+import { istighfarOtherTimes } from "@/data/shared/hadith";
 import { ikhlas, kafirun } from "@/data/shared/quran";
 import {
   imran_190,
@@ -14,6 +15,7 @@ import {
   nisa_64,
   nisa_110,
 } from "@/data/shared/quran-partial";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -23,6 +25,22 @@ export default [
       "Remember my brother/sister, the etiquette and supplications for awakening from sleep, ablution and prayer.",
     entries: [
       new DhikrModel({
+        citations: [
+          ...occasion(shamelaPage("adhkar", "p. 57", 61)),
+          ...partial(
+            ...occasion(
+              ...hadith("bukhari", "6312"),
+              ...hadith("tirmidhi", "3401"),
+              shamelaPage("kalimTayyib", "p. 36", 23),
+              shamelaPage("tuhfatDhakirin", "p. 130", 126),
+              ...hadith("riyadussalihin", "1446"),
+              shamelaPage("ihya", "1/331", 331),
+              ...hadith("hisn", "1"),
+              shamelaPage("wabilSayyib", "p. 247", 294),
+              ...hadith("hisn", "3"),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
@@ -49,6 +67,15 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(shamelaPage("adhkar", "p. 57", 61)),
+          ...partial(
+            ...occasion(
+              shamelaPage("ibnSunni", "p. 15", 20),
+              ...hadith("bukhari", "1154"),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
@@ -92,6 +119,14 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(...occasion(shamelaPage("ihya", "1/327", 327))),
+          ...partial(
+            shamelaPage("ahmad", "24/77", 11622),
+            shamelaPage("ibnAbiShayba", "16/152", 35844),
+            shamelaPage("ibnAbiShayba", "16/153", 35845),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ",
@@ -127,6 +162,11 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...hadith("abudawud", "5068"),
+          ...hadith("adab", "1199"),
+          ...partial(...occasion(shamelaPage("ihya", "1/327", 327))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -139,6 +179,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(shamelaPage("ihya", "1/327", 327)),
+          ...partial(...hadith("abudawud", "5083")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّا نَسْأَلُكَ أَنْ تَبْعَثَنَا فِي هَذَا الْيَوْمِ إِلَى كُلِّ خَيْر",
@@ -166,6 +210,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(shamelaPage("ihya", "1/327", 327)),
+          ...partial(...hadith("abudawud", "5084")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -178,6 +226,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: hadith("bukhari", "6115"),
         entries: [
           new DhikrEntryModel({
             arabic: "أَعُوْذُ باِللَّهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
@@ -198,6 +247,15 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(
+            ...hadith("bukhari", "183"),
+            ...hadith("muslim", "763b"),
+            ...hadith("hisn", "4"),
+            shamelaPage("adhkar", "p. 66", 75),
+          ),
+          ...partial(...occasion(...hadith("bukhari", "4569"))),
+        ],
         entries: [
           imran_190(),
           imran_191(),
@@ -219,10 +277,12 @@ export default [
     instruction: "The Tahajjud prayer starts with two short raka‛āt.",
     entries: [
       new DhikrModel({
+        citations: [shamelaPage("tabaraniKabir", "9/220", 11102)],
         entries: [nisa_64()],
         instruction: "In the FIRST RAKAʽAH, after Sūrah al-Fātiḥah recite:",
       }),
       new DhikrModel({
+        citations: istighfarOtherTimes,
         entries: [
           new DhikrEntryModel({
             arabic: "أَسْتَغْفِرُ اللَّهَ",
@@ -234,10 +294,15 @@ export default [
       }),
       kafirun(1, "Then recite Sūrah al-Kāfirūn:"),
       new DhikrModel({
+        citations: [
+          shamelaPage("tabaraniKabir", "9/220", 11102),
+          ...partial(...hadith("ahmad", "47")),
+        ],
         entries: [nisa_110()],
         instruction: "In the SECOND RAKAʽAH, after Sūrah al-Fātiḥah recite:",
       }),
       new DhikrModel({
+        citations: istighfarOtherTimes,
         entries: [
           new DhikrEntryModel({
             arabic: "أَسْتَغْفِرُ اللَّهَ",
@@ -249,6 +314,15 @@ export default [
       }),
       ikhlas(1, "Then recite Sūrah Al-Ikhlāṣ:"),
       new DhikrModel({
+        citations: [
+          ...occasion(...hadith("abudawud", "5085")),
+          ...partial(
+            ...occasion(
+              ...hadith("ibnmajah", "1356"),
+              shamelaPage("adhkar", "p. 58", 62),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُ أَكْبَرُ",
@@ -298,6 +372,13 @@ export default [
         instruction: "Say afterwards:",
       }),
       new DhikrModel({
+        citations: occasion(
+          ...hadith("abudawud", "5061"),
+          shamelaPage("adhkar", "p. 58", 62),
+          shamelaPage("kalimTayyib", "p. 31", 18),
+          shamelaPage("tuhfatDhakirin", "p. 143", 139),
+          shamelaPage("wabilSayyib", "p. 255", 302),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "لَا إِلَهَ إِلَّا أَنْتَ",
@@ -339,6 +420,18 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(...hadith("bukhari", "1120", "6317")),
+          ...partial(
+            ...occasion(
+              shamelaPage("adhkar", "p. 67", 76),
+              shamelaPage("tuhfatDhakirin", "p. 190", 186),
+              shamelaPage("ihya", "1/346", 346),
+              shamelaPage("kalimTayyib", "p. 45", 32),
+              shamelaPage("wabilSayyib", "p. 274", 321),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالْأَرْضِ وَمَنْ فِيهِنَّ",

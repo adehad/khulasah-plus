@@ -1,3 +1,9 @@
+import {
+  adadaKhalqihEveryMoment,
+  patienceAtDecree,
+  sincereFaith,
+} from "@/data/shared/hadith";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 import { baqarah_255 } from "./shared/quran-partial";
 
@@ -7,6 +13,13 @@ export default [
       "Invocations (Adhkār) Before Fajr (after the Adhān but before the sunnah ṣalāh)",
     entries: [
       new DhikrModel({
+        citations: [
+          ...occasion(
+            shamelaPage("mughniIraqi", "p. 354", 980),
+            shamelaPage("ihya", "1/299", 299),
+          ),
+          ...partial(...hadith("bukhari", "6682")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ أَسْتَغْفِرُ اللَّه",
@@ -19,6 +32,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: adadaKhalqihEveryMoment,
         entries: [
           new DhikrEntryModel({
             arabic: "فِي كُلِّ لَحظَةٍ أَبَدًا عَدَدَ خَلقِهِ وَرِضَى نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ",
@@ -60,6 +74,13 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(...occasion(shamelaPage("ihya", "1/313", 313))),
+          ...partial(
+            ...hadith("tirmidhi", "3419"),
+            shamelaPage("bayhaqiAsma", "1/413", 368),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ رَحْمَةً مِنْ عِنْدِكَ تَهْدِي بِهَا قَلْبِي",
@@ -121,6 +142,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("tabaraniAwsat", "6/118", 6272)),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ إِيمَانًا دَائِمًا يُبَاشِرُ قَلْبِي",
@@ -145,6 +167,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(shamelaPage("ihya", "1/313", 313)),
+          ...hadith("tirmidhi", "3419"),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -157,6 +183,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(...occasion(shamelaPage("ihya", "1/313", 313))),
+          ...partial(...hadith("tirmidhi", "3419")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الصَّبْرَ عِنْدَ الْقَضَاءِ",
@@ -192,6 +222,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: sincereFaith,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أُنْزِلُ بِكَ حَاجَتِي وَإِنْ ضَعُفَ رَأْيِي",
@@ -242,6 +273,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: patienceAtDecree,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ وَمَا ضَعُفَ عَنْهُ رَأْيِي",
@@ -278,6 +310,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: sincereFaith,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ اجْعَلْنَا هَادِينَ مُهْتَدِينَ",
@@ -313,6 +346,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: patienceAtDecree,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ هَذَا الدُّعَاءُ وَمِنْكَ الْإِجَابَةُ",
@@ -340,6 +374,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(shamelaPage("ihya", "1/314", 314)),
+          ...hadith("tirmidhi", "3419"),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ يَا ذَا الْحَبْلِ الشَّدِيدِ",
@@ -389,6 +427,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(...occasion(shamelaPage("ihya", "1/314", 314))),
+          ...partial(...hadith("tirmidhi", "3419")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ مَنْ تَعَطَّفَ بِالْعِزِّ وَقَالَ بِهِ",
@@ -431,6 +473,11 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...hadith("tirmidhi", "3419"),
+          ...partial(...occasion(shamelaPage("ihya", "1/314", 314))),
+          ...partial(...hadith("muslim", "763a")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ اجْعَلْ لِي نُورًا فِي قَلْبِي",
@@ -515,6 +562,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(shamelaPage("ihya", "1/314", 314)),
+          ...partial(...hadith("tirmidhi", "3419"), ...hadith("adab", "696")),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ زِدْنِي نُورًا، وَأَعْطِنِي نُورًا، وَاجْعَلْ لِي نُورًا",
@@ -537,6 +588,10 @@ export default [
       }),
       new DhikrModel({
         instruction: "Then say:",
+        citations: [
+          ...occasion(shamelaPage("madarij", "2/78", 809)),
+          shamelaPage("itisam", "2/93", 566),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا حَيُّ يَا قَيُّومُ لَا إِلَهَ إِلَّا أَنْتَ",
@@ -548,6 +603,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("nasaiKubra", "9/212", 14161),
+          ...hadith("muslim", "2720"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -566,6 +625,10 @@ export default [
     title: "Dhikr before the iqama",
     entries: [
       new DhikrModel({
+        citations: partial(
+          ...hadith("muslim", "2137a", "810"),
+          ...hadith("bukhari", "2311"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ اللَّه",

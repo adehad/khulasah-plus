@@ -1,3 +1,5 @@
+import { increaseInReligion } from "@/data/shared/hadith";
+import { hadith, partial } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -5,6 +7,10 @@ export default [
     title: "Dua for your brethren for the sake of Allah",
     entries: [
       new DhikrModel({
+        citations: partial(
+          ...hadith("muslim", "2732a"),
+          ...hadith("tirmidhi", "2390", "3483"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ لَكَ الْحَمْدُ عَلَى نِعْمَةِ الْأُخُوَّةِ فِيكَ",
@@ -97,6 +103,12 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("muslim", "2732a"),
+          ...hadith("bukhari", "660"),
+          ...hadith("tirmidhi", "2677"),
+          ...hadith("abudawud", "4291"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ ثَبِّتْنَا وَإِيَّاهُمْ عَلَى الْمَنْهَجِ الَّذِي يُرْضِيكَ",
@@ -287,6 +299,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: increaseInReligion,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ اجْعَلْنَا فِتْيَةً آمَنُوا بِرَبِّهِمْ وَزِدْنَا هُدًى",

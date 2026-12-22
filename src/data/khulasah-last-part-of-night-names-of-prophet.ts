@@ -1,4 +1,5 @@
 import { ahzab_56_verse } from "@/data/shared/quran-partial";
+import { hadith, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -6,9 +7,14 @@ export default [
     title: "Names of The Prophet (peace and blessings be upon him)",
     entries: [
       new DhikrModel({
+        citations: partial(...hadith("bukhari", "4797")),
         entries: [ahzab_56_verse()],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("bukhari", "3532"),
+          ...hadith("muslim", "2355"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -1231,6 +1237,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("nuzhatAfkar", "2/456", 908),
+          ...hadith("nasai", "1305"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:

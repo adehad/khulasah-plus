@@ -1,4 +1,20 @@
 import {
+  adadaKhalqih,
+  arhamarRahimin,
+  azimSultan,
+  closingSalawatAdadaKhalqih,
+  eyeThatNeverSleeps,
+  fearOfThoseWhoFear,
+  increaseInReligion,
+  istighfarForBelievers,
+  istighfarHayyQayyum,
+  praiseInGratitude,
+  saffatWithAdadaKhalqih,
+  saveFromThoseWhoDoNotFear,
+  servantAndMessengerSalawat,
+  tasbihAdadaKhalqih,
+} from "@/data/shared/hadith";
+import {
   anbiya_87,
   anbiya_87_verse,
   baqarah_201,
@@ -8,6 +24,7 @@ import {
   saffat_181,
   saffat_182,
 } from "@/data/shared/quran-partial";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import {
   DhikrEntryModel,
   DhikrModel,
@@ -23,6 +40,13 @@ export default [
       "Adhkar in the latter part of the night after concluding the Witr prayer",
     entries: [
       new DhikrModel({
+        citations: occasion(
+          ...hadith("nasai", "1699"),
+          ...hadith("abudawud", "1430"),
+          shamelaPage("ihya", "1/342", 342),
+          shamelaPage("tuhfatDhakirin", "p. 198", 194),
+          ...hadith("hisn", "119"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ الْمَلِكِ الْقُدُّوسِ",
@@ -33,6 +57,13 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(...occasion(shamelaPage("ihya", "1/343", 343))),
+          ...partial(
+            ...hadith("muslim", "487a"),
+            shamelaPage("ibnSunni", "p. 595", 1229),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سُبُّوحٌ قُدُّوسٌ رَبُّ الْمَلَائِكَةِ وَالرُّوحِ",
@@ -59,6 +90,16 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "1427"),
+            ...hadith("tirmidhi", "3566"),
+            ...hadith("nasai", "1747"),
+            ...hadith("hisn", "117"),
+            shamelaPage("adhkar", "p. 174", 221),
+          ),
+          ...hadith("muslim", "486"),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ",
@@ -85,10 +126,15 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("tirmidhi", "3505")),
         entries: [anbiya_87_verse()],
       }),
       new DhikrModel({
         repeat: 40,
+        citations: partial(
+          ...hadith("tirmidhi", "3505"),
+          shamelaPage("hakim", "3/41", 1252),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "يَا حَيُّ يَا قَيُّومُ",
@@ -99,6 +145,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: tasbihAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -116,6 +163,7 @@ export default [
     title: "Supplications Using Allah’s Most Beautiful Names",
     entries: [
       new DhikrModel({
+        citations: partial(...hadith("tirmidhi", "3428")),
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
@@ -156,9 +204,11 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("tirmidhi", "2922")),
         entries: [hashr_24()],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("shuabIman", "1/278", 275)),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -171,6 +221,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("tabaraniDua", "p. 53", 123),
+          ...hadith("ibnmajah", "3859"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -255,6 +309,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("tirmidhi", "3507"),
+          ...hadith("bukhari", "2736"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -328,6 +386,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("tirmidhi", "3563"),
+          ...hadith("muslim", "771a"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "صَلِّ وَسَلِّم فِي كُلِّ لَحْظَةٍ أَبَدًا عَدَدَ مَعْلُومَاتِكَ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ،",
@@ -377,6 +439,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("abudawud", "5074"),
+          ...hadith("ibnmajah", "3871"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّا نَسْأَلُكَ كَمَالَ الْعَفْوِ وَالْعَافِيَةِ",
@@ -398,6 +464,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("ibnmajah", "3871"),
+          ...hadith("abudawud", "5074"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ اسْتُرْ عَوْرَاتِنَا",
@@ -424,6 +494,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("jalisSalih", "p. 527", 523),
+          ...hadith("ibnmajah", "3819"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ يَا سَابِقَ الْفَوْت",
@@ -462,6 +536,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("tabaraniDua", "p. 319", 1142)),
         entries: [
           new DhikrEntryModel({
             arabic: "يَا أَوَّلَ الْأَوَّلِينَ وَيَا آخِرَ الْآخِرِينَ",
@@ -528,6 +603,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("tirmidhi", "3521")),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -560,6 +636,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("ibnmajah", "3846"),
+          ...hadith("muslim", "2732b"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -585,6 +665,11 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          ...hadith("bukhari", "6389"),
+          ...hadith("muslim", "126"),
+          ...hadith("bukhari", "4008"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ",
@@ -596,6 +681,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: servantAndMessengerSalawat,
         entries: [
           new DhikrEntryModel({
             arabic: "وَصَلِّ اللَّهُمَّ عَلَى عَبْدِكَ وَرَسُولِكَ سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلِّم",
@@ -615,6 +701,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: arhamarRahimin,
         entries: [
           new DhikrEntryModel({
             arabic: "يَا أَرْحَمَ الرَّاحِمِينَ",
@@ -2801,6 +2888,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: adadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic: "عَدَدَ خَلقِهِ، وَرِضَى نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
@@ -2812,6 +2900,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: saffatWithAdadaKhalqih,
         entries: [
           saffat_180(),
           saffat_181(),
@@ -2831,6 +2920,7 @@ export default [
     title: "Wird of Sayyidina al-Shaykh Abu Bakr bin Salim",
     entries: [
       new DhikrModel({
+        citations: azimSultan,
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
@@ -2888,6 +2978,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: praiseInGratitude,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ لَكَ الْحَمْدُ شُكْرًا",
@@ -2966,6 +3057,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: fearOfThoseWhoFear,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -2978,6 +3070,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: saveFromThoseWhoDoNotFear,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بِحَقِّ مَنْ يَخَافُ مِنْكَ نَجِّنَا مِمَّنْ لَا يَخَافُ مِنْكَ",
@@ -2989,6 +3082,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: eyeThatNeverSleeps,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بِحَقِّ سَيِّدِنَا مُحَمَّدٍ احْرُسْنَا بِعَيْنِكَ الَّتِي لَا تَنَام",
@@ -3013,6 +3107,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: closingSalawatAdadaKhalqih,
         entries: [
           new DhikrEntryModel({
             arabic: "وَصَلَّى ٱللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ",
@@ -3049,6 +3144,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: increaseInReligion,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّا نَسْأَلُكَ زِيَادَةً فِي الدِّينِ",
@@ -3115,6 +3211,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: saffatWithAdadaKhalqih,
         entries: [
           saffat_180(),
           saffat_181(),
@@ -3230,6 +3327,7 @@ export default [
     entries: [
       new DhikrModel({
         repeat: 27,
+        citations: istighfarHayyQayyum,
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -3252,6 +3350,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: istighfarForBelievers,
         entries: [
           new DhikrEntryModel({
             arabic: "أَسْتَغْفِرُ اللَّهَ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ",

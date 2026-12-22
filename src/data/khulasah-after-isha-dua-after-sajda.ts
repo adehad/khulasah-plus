@@ -1,3 +1,4 @@
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -7,6 +8,19 @@ export default [
       "Supplication made after sajda tilawa (prostration after a verse of the Holy Quran that necessitates prostration) or sajda shukr (prostration of thankfulness):",
     entries: [
       new DhikrModel({
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("abudawud", "1414"),
+              ...hadith("tirmidhi", "3425"),
+              ...hadith("hisn", "50"),
+            ),
+          ),
+          ...partial(
+            ...hadith("muslim", "771a"),
+            ...hadith("tirmidhi", "3421"),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ لَكَ سَجَدتُ",
@@ -38,6 +52,14 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(
+            ...hadith("tirmidhi", "579", "3424"),
+            shamelaPage("tuhfatDhakirin", "p. 167", 163),
+            ...hadith("hisn", "51"),
+          ),
+          ...partial(...occasion(...hadith("ibnmajah", "1053"))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ اكْتُبْ لِي بِهَا عِنْدَكَ أَجْرًا",

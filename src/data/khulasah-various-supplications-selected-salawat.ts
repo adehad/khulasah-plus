@@ -1,3 +1,5 @@
+import { salawatMiftahRahmah } from "@/data/shared/hadith";
+import { fabricated, hadith, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -5,6 +7,15 @@ export default [
     title: "Prayer of Shaykh Abu Bakr bin Salim",
     entries: [
       new DhikrModel({
+        citations: [
+          ...partial(
+            shamelaPage("hashiyatJamal", "2/348", 963),
+            ...hadith("muslim", "2278"),
+          ),
+          ...fabricated(
+            ...partial(shamelaPage("ziyadatMawduat", "2/611", 795)),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صَلِّ وَسَلِّم فِي كُلِّ لَحْظَةٍ أَبَدًا عَلَى عَبْدِكَ الْمُصْطَفَى",
@@ -73,6 +84,10 @@ export default [
     title: "Prayer of Imam Abdullah bin Alawi al-Haddad",
     entries: [
       new DhikrModel({
+        citations: partial(
+          ...hadith("tirmidhi", "3433"),
+          ...hadith("abudawud", "4859"),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ",
@@ -113,6 +128,7 @@ export default [
     title: "Prayer of Habib Ali bin Muhammad al-Habashi",
     entries: [
       new DhikrModel({
+        citations: salawatMiftahRahmah,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صَلِّ وَسَلِّم عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ",
@@ -141,6 +157,7 @@ export default [
       }),
       new DhikrModel({
         instruction: "Alternatively, you may read:",
+        citations: salawatMiftahRahmah,
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صَلِّ وَسَلِّم عَلَى سَيِّدِنَا مُحَمَّدٍ مِفْتَاحِ بَابِ رَحِمَةِ اللَّهِ",
@@ -244,6 +261,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("jabartiAjaib", "1/454", 503)),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صَلِّ وَسَلِّم وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْكَامِلِ وَعَلَى آلِهِ",
@@ -306,6 +324,7 @@ export default [
     title: "Prayers by the Compiler of the Khulasah",
     entries: [
       new DhikrModel({
+        citations: partial(...hadith("bukhari", "3569")),
         entries: [
           new DhikrEntryModel({
             arabic: "يَا حَيُّ يَا قَيُّومُ لَا يَنَامُ",
@@ -373,6 +392,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("ibnmajah", "906")),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صَلِّ وَسَلِّم عَلَى خَاتَمِ أَنْبِيَائِكَ",

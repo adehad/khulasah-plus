@@ -1,3 +1,5 @@
+import { rightOfThoseWhoAsk } from "@/data/shared/hadith";
+import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -7,6 +9,17 @@ export default [
       "Remember the etiquettes and supplications when leaving the house, walking to the mosque, entering it, and exiting from it.",
     entries: [
       new DhikrModel({
+        citations: partial(
+          ...occasion(
+            shamelaPage("ibnSunni", "p. 75", 158),
+            ...hadith("ahmad", "471"),
+            shamelaPage("wabilSayyib", "p. 261", 308),
+            shamelaPage("adhkar", "p. 78", 95),
+            ...hadith("hisn", "16"),
+            ...hadith("riyadussalihin", "83"),
+            shamelaPage("kalimTayyib", "p. 36", 23),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -24,6 +37,7 @@ export default [
     title: "Supplication for Walking to the Mosque and Any Act of Obedience",
     entries: [
       new DhikrModel({
+        citations: occasion(...rightOfThoseWhoAsk),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِحَقِّ السَّائِلِينَ عَلَيْكَ",
@@ -82,6 +96,15 @@ export default [
     title: "Supplication for Entering the Mosque",
     entries: [
       new DhikrModel({
+        citations: partial(
+          ...occasion(
+            ...hadith("ibnmajah", "771"),
+            ...hadith("tirmidhi", "314"),
+            shamelaPage("ihya", "1/323", 323),
+            shamelaPage("kalimTayyib", "p. 38", 25),
+            shamelaPage("adhkar", "p. 79", 96),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -104,6 +127,14 @@ export default [
     entries: [
       new DhikrModel({
         instruction: "Exit with the left foot and say:",
+        citations: partial(
+          ...occasion(
+            shamelaPage("ibnSunni", "p. 133", 292),
+            ...hadith("ibnmajah", "771"),
+            ...hadith("tirmidhi", "314"),
+            shamelaPage("adhkar", "p. 79", 96),
+          ),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ وَجُنُودِه",

@@ -1,4 +1,6 @@
+import { arhamarRahimin } from "@/data/shared/hadith";
 import { saffat_180_182 } from "@/data/shared/quran-partial";
+import { hadith, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -6,6 +8,10 @@ export default [
     title: "Dua after Surah al-Waqiah",
     entries: [
       new DhikrModel({
+        citations: partial(
+          shamelaPage("mujamUdaba", "5/1944", 1942),
+          shamelaPage("tiraz", "1/65", 63),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صُنْ وُجُوهَنَا بِالْيَسَارِ",
@@ -49,6 +55,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(shamelaPage("jamiAhmad", "6/160", 614)),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -61,6 +68,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: arhamarRahimin,
         entries: [
           new DhikrEntryModel({
             arabic: "يَا أَرْحَمَ الرَّاحِمِينَ",
@@ -71,6 +79,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(...hadith("tirmidhi", "3563")),
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -83,6 +92,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("dorrManzud", "p. 185", 179),
+          shamelaPage("iqdThamin", "2/323", 734),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صَلِّ وَسَلِّم عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ",
@@ -157,6 +170,10 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: partial(
+          shamelaPage("bayanTabyin", "3/183", 734),
+          shamelaPage("mujalasa", "8/120", 3697),
+        ),
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنْ كَانَ رِزْقُنَا فِي السَّمَاءِ فَأَنْزِلْهُ",
