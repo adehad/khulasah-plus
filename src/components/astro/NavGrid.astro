@@ -2,6 +2,7 @@
 import { hasPage } from "@/config/page-config";
 import type { NavModel } from "@/models/nav";
 import { resolveBasePath } from "@/utils/paths";
+import InlineIcon from "./InlineIcon.astro";
 
 interface Props {
   item: NavModel;
@@ -14,6 +15,7 @@ const { item } = Astro.props;
   // links to pages that do not exist yet (allowed in check-nav) show as disabled tiles
   hasPage(item.href) ? (
     <a class="nav-button" href={resolveBasePath(`/${item.href}`)}>
+      {item.icon && <InlineIcon name={item.icon} size="1.15em" class={item.icon} />}
       {item.title}
     </a>
   ) : (
@@ -28,6 +30,7 @@ const { item } = Astro.props;
     padding: 16px;
     display: flex;
     justify-content: center;
+    column-gap: 0.4em;
     align-items: center;
     text-align: center;
     background-color: var(--sl-color-primary-100);
@@ -36,6 +39,10 @@ const { item } = Astro.props;
     border-radius: 4px;
     margin: 8px;
     transition: background-color 0.2s;
+  }
+
+  .nav-button :global(.star-fill) {
+    color: var(--kp-favourite-color);
   }
 
   a.nav-button:hover {

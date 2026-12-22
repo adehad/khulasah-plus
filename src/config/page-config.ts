@@ -24,6 +24,13 @@ export const pageConfigs: PageConfig[] = [
       "Your saved pages, sections and entries, organised into folders on this device.",
   },
   {
+    path: "bibliography",
+    title: "Bibliography",
+    contentImportPath: "bibliography",
+    description:
+      "The hadith collections and other works cited beside the adhkar, with their authors and what the marks mean.",
+  },
+  {
     path: "khulasah",
     title: "Khulasah",
     contentImportPath: "khulasah-index",

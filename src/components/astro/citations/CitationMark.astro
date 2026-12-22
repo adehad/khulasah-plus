@@ -1,0 +1,41 @@
+---
+import InlineIcon from "@/components/astro/InlineIcon.astro";
+
+const LABELS = {
+  occasion: "Gives the occasion",
+  partial: "Partial match",
+  fabricated: "Graded fabricated",
+};
+
+interface Props {
+  type: keyof typeof LABELS;
+  /** Hides the mark from screen readers where its meaning is written beside it */
+  decorative?: boolean;
+}
+
+const { type, decorative = false } = Astro.props;
+const label = LABELS[type];
+const meaning = decorative
+  ? { "aria-hidden": true }
+  : { role: "img", "aria-label": label, title: label };
+---
+
+<span class={type} {...meaning}>
+  {type === "occasion" && <InlineIcon name="clock" size="0.85em" />}
+  {type === "partial" && "≈"}
+  {type === "fabricated" && <InlineIcon name="exclamation-circle" size="0.95em" />}
+</span>
+
+<style>
+  .occasion {
+    color: var(--sl-color-primary-700);
+  }
+
+  .fabricated {
+    color: color-mix(
+      in oklab,
+      var(--sl-color-danger-600) 45%,
+      var(--sl-color-neutral-600)
+    );
+  }
+</style>

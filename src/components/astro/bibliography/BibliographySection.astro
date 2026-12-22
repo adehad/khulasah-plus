@@ -1,0 +1,84 @@
+---
+import { SOURCES, type SourceId, sourceOf } from "@/data/shared/sources";
+import BibliographyEntry from "./BibliographyEntry.astro";
+import BibliographyFilter from "./BibliographyFilter.astro";
+import BibliographyLegend from "./BibliographyLegend.astro";
+
+const ids = Object.keys(SOURCES) as SourceId[];
+const groups = [
+  {
+    heading: "Hadith collections",
+    kind: "hadith",
+    note: "",
+  },
+  {
+    heading: "Books of adhkar",
+    kind: "adhkar",
+    note: "Scholars selected these adhkar from the hadith collections and arranged them by occasion. A citation here leads to the page for that occasion.",
+  },
+  {
+    heading: "Other works",
+    kind: "other",
+    note: "A citation here may be a scholar's own supplication or a hadith quoted second-hand.",
+  },
+].map((group) => ({
+  ...group,
+  ids: ids.filter((id) => sourceOf(id).kind === group.kind),
+}));
+
+const worksBy = Map.groupBy(ids, (id) => sourceOf(id).author);
+---
+
+<div class="bibliography">
+  <section>
+    <h2 id="marks">Marks and links</h2>
+    <BibliographyLegend />
+  </section>
+
+  <BibliographyFilter />
+
+  {groups.map(({ heading, note, ids }) => (
+    <section data-group>
+      <h2>{heading}</h2>
+      {note && <p>{note}</p>}
+      <ul class="index">
+        {ids.map((id) => <li><a class="work-link" href={`#${id}`}>{sourceOf(id).name}</a></li>)}
+      </ul>
+      {ids.map((id) => (
+        <BibliographyEntry id={id} authorWorks={worksBy.get(sourceOf(id).author)?.length ?? 0} />
+      ))}
+    </section>
+  ))}
+</div>
+
+<style>
+  .bibliography {
+    max-width: 44rem;
+    margin: 0 auto;
+    line-height: 1.6;
+    /* Space the sticky filter covers, so a jump lands below it */
+    --filter-height: 5.5rem;
+  }
+
+  section {
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .index {
+    columns: 9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .index li {
+    padding: 0.25rem 0;
+    break-inside: avoid;
+  }
+
+  [data-group] {
+    scroll-margin-top: var(--filter-height);
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import InlineIcon from "@/components/astro/InlineIcon.astro";
+
+interface Props {
+  icon: "book" | "books";
+  label: string;
+}
+
+const { icon, label } = Astro.props;
+---
+
+<div class="citation">
+  <span class="icon"><InlineIcon name={icon} size="1.15em" label={label} /></span>
+  <slot />
+</div>
+
+<style>
+  .citation {
+    display: flex;
+    gap: 4px;
+    font-size: 0.9em;
+    line-height: 1.75rem;
+  }
+
+  .icon {
+    display: flex;
+    align-items: center;
+    height: 1.75rem;
+  }
+</style>
