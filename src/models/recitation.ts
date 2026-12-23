@@ -65,6 +65,35 @@ export class DhikrEntryModel implements RecitationEntry {
   }
 }
 
+/** One word or short phrase, with its own transliteration and meaning */
+export type DhikrWord = [arabic: string, translit: string, translation: string];
+
+/**
+ * A line of a dhikr whose words are each shown with their own meaning, such as a list of Allah's Names.
+ * The line is what is recited in one breath, so its words stay together in one row.
+ *
+ * @implements {RecitationEntry}
+ */
+export class DhikrWordsEntryModel implements RecitationEntry {
+  words: DhikrWord[];
+
+  constructor(words: DhikrWord[]) {
+    this.words = words;
+  }
+
+  get arabic() {
+    return this.words.map(([arabic]) => arabic).join(" ");
+  }
+
+  get translit() {
+    return this.words.map(([, translit]) => translit).join(" ");
+  }
+
+  get translation() {
+    return this.words.map(([, , translation]) => translation).join(", ");
+  }
+}
+
 /**
  * Represents a single entry of Quran recitation, including the Arabic text,
  * its transliteration, translation, and verse number.
@@ -273,7 +302,7 @@ export class ExpandModel extends BaseRecitationModel {
 export class DhikrModel extends BaseRecitationModel {
   /** Number of times to repeat the entire dhikr (all entries together) */
   repeat: number;
-  entries: (DhikrEntryModel | QuranDhikrEntryModel)[];
+  entries: (DhikrEntryModel | DhikrWordsEntryModel | QuranDhikrEntryModel)[];
   /** Where the dhikr is found or draws from; the wording there can differ */
   citations: Citation[];
 
@@ -284,7 +313,7 @@ export class DhikrModel extends BaseRecitationModel {
     repeat = 1,
     citations = [],
   }: {
-    entries?: (DhikrEntryModel | QuranDhikrEntryModel)[];
+    entries?: (DhikrEntryModel | DhikrWordsEntryModel | QuranDhikrEntryModel)[];
     instruction?: string;
     title?: string;
     repeat?: number;
