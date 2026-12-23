@@ -1,0 +1,60 @@
+---
+import type { DhikrWord } from "@/models/recitation";
+
+interface Props {
+  words: DhikrWord[];
+  /** Inline count, shown after the last word */
+  repeatText: string;
+}
+
+const { words, repeatText } = Astro.props;
+const suffix = (index: number) =>
+  index === words.length - 1 ? repeatText : "";
+---
+
+<div class="words" dir="rtl">
+  {words.map(([arabic, translit, translation], i) => (
+    <div class="word">
+      <div class="arabic" lang="ar">{arabic}{suffix(i)}</div>
+      <div class="translit" dir="ltr">{translit}{suffix(i)}</div>
+      <div class="translation" dir="ltr">{translation}{suffix(i)}</div>
+    </div>
+  ))}
+</div>
+
+<style>
+  /* At large font settings a row that no longer fits wraps between words */
+  .words {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--sl-color-neutral-200);
+  }
+
+  .word {
+    --word-gap: 2px;
+    flex: 1 1 0;
+    min-width: min-content;
+    padding: 0 var(--word-gap);
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .arabic {
+    /* One line, unless the word is wider than the whole row */
+    width: max-content;
+    max-width: calc(100cqi - 2 * var(--word-gap));
+    margin-inline: auto;
+    font-size: calc(var(--arabic-font-size) * 0.68);
+  }
+
+  .translit {
+    font-size: calc(var(--transliteration-font-size) * 0.72);
+  }
+
+  .translation {
+    font-size: calc(var(--translation-font-size) * 0.72);
+    font-weight: normal;
+  }
+</style>

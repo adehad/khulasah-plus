@@ -28,6 +28,7 @@ import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
 import {
   DhikrEntryModel,
   DhikrModel,
+  DhikrWordsEntryModel,
   QasidaEntryModel,
   QasidaModel,
   QasidaVerseModel,
@@ -314,75 +315,167 @@ export default [
           ...hadith("bukhari", "2736"),
         ),
         entries: [
-          new DhikrEntryModel({
-            arabic:
-              "يَا اللَّهُ يَا رَحْمَٰنُ يَا رَحِيمُ يَا مَلِكُ يَا قُدُّوسُ يَا سَلَامُ يَا مُؤْمِنُ يَا مُهَيمِنُ يَا عَزِيزُ يَا جَبَّارُ يَا مُتَكَبِّرُ يَا خَالِقُ",
-            translit:
-              "Yā Allāhu yā raḥmānu yā raḥīmu yā maliku yā quddūsu yā salāmu yā mu’minu yā muhayminu yā ‛azīzu yā jabbāru yā mutakabbiru yā khāliqu",
-            translation:
-              "O Allah, O Most Gracious, O Most Merciful, O King, O Most Holy, O Source of Peace, O Granter of Security, O Guardian, O Almighty, O Compeller, O Supreme, O Creator,",
-          }),
-          new DhikrEntryModel({
-            arabic:
-              "يَا بَارِئُ يَا مُصَوِّرُ يَا غَفَّارُ يَا قَهَّارُ يَا وَهَّابُ يَا رَزَّاقُ يَا فَتَّاحُ يَا عَلِيمُ يَا قَابِضُ يَا بَاسِطُ يَا خَافِضُ يَا رَافِعُ",
-            translit:
-              "yā bāri’u yā muṣawwiru yā ghaffāru yā qahhār yā wahhābu yā razzāqu yā fattāḥu yā ‛alīmu yā qābiḍu yā bāsiṭu yā khāfiḍu yā rāfi‛u",
-            translation:
-              "O Originator, O Fashioner, O Most Forgiving, O Subduer, O Bestower, O Provider, O Opener, O All-Knowing, O Withholder, O Expander, O Abaser, O Exalter,",
-          }),
-          new DhikrEntryModel({
-            arabic:
-              "يَا مُعِزُّ يَا مُذِلُّ يَا سَمِيعُ يَا بَصِيرُ يَاحَكَمُ يَا عَدْلُ يَا لَطِيفُ يَا خَبِيرُ يَا حَلِيمُ يَا عَظِيمُ يَا غَفُورُ يَا شَكُورُ يَا عَلِيُّ",
-            translit:
-              "yā mu‛izzu yā mudhillu yā samī‛u yā baṣīru yā ḥakamu yā ‛adlu yā laṭīfu yā khabīru yā ḥalīmu yā ‛aẓīmu yā ghafūru yā shakūru yā ‛aliyyu",
-            translation:
-              "O Honourer, O Humbler, O All-Hearing, O All-Seeing, O Judge, O Just, O Subtle, O All-Aware, O Forbearing, O Magnificent, O Oft-Forgiving, O Appreciative, O Most High,",
-          }),
-          new DhikrEntryModel({
-            arabic:
-              "يَا كَبِيرُ يَا حَفِيظُ يَا مُقِيتُ يَا حَسِيبُ يَا جَلِيلُ يَا كَرِيمُ يَا رَقِيبُ يَا مُجِيبُ يَا وَاسِعُ يَا حَكِيمُ يَا وَدُودُ يَا مَجِيدُ",
-            translit:
-              "yā kabīru yā ḥafīẓu yā muqītu yā ḥasību yā jalīlu yā karīmu yā raqību yā mujību yā wāsi‛u yā ḥakīmu yā wadūdu yā majīdu",
-            translation:
-              "O Great, O Preserver, O Sustainer, O Reckoner, O Majestic, O Generous, O Watchful, O Responsive, O Vast, O All-Wise, O Loving, O Glorious,",
-          }),
-          new DhikrEntryModel({
-            arabic:
-              "يَا بَاعِثُ يَا شَهِيدُ يَا حَقُّ يَا وَكِيلُ يَا قَوِيُّ يَا مَتِينُ يَا وَلِيُّ يَا حَمِيدُ يَا مُحْصِي يَا مُبْدِئُ يَا مُعِيدُ يَا مُحْيِي يَا مُمِيتُ",
-            translit:
-              "yā bā‛ithu yā shahīdu yā ḥaqqu yā wakīlu yā qawiyyu yā matīnu yā waliyyu yā ḥamīdu yā muḥṣī yā mubdi’u yā mu‛īdu yā muḥyī yā mumītu",
-            translation:
-              "O Resurrector, O Witness, O Truth, O Trustee, O Strong, O Firm, O Protecting Friend, O Praiseworthy, O Counter, O Originator, O Restorer, O Giver of life, O Giver of death,",
-          }),
-          new DhikrEntryModel({
-            arabic:
-              "يَا حَيُّ يَا قَيُّومُ يَا وَاجِدُ يَا مَاجِدُ يَا وَاحِدُ يَا أَحَدُ يَا فَردُ يَا صَمَدُ يَا قَادِرُ يَا مُقتَدِرُ يَا مُقَدِّمُ يَا مُؤَخِّرُ يَا أَوَّلُ",
-            translit:
-              "yā ḥayyu yā qayyūmu yā wājidu yā mājidu yā wāḥidu yā aḥadu yā faradu yā ṣamadu yā qādiru yā muqtadiru yā muqaddimu yā mu’akh-khiru yā awwalu",
-            translation:
-              "O Ever-Living, O Self-Sustaining, O Finder, O Noble, O One, O Unique, O Singular, O Eternal Refuge, O All-Powerful, O Determiner, O Expediter, O Delayer, O First,",
-          }),
-          new DhikrEntryModel({
-            arabic:
-              "يَا آخِرُ يَاظَاهِرُ يَا بَاطِنُ يَا وَالِي يَا مُتَعَالِي يَا بَرُّ يَا تَوَّابُ يَا مُنْتَقِمُ يَا عَفُوُّ يَا رَؤُوفُ يَا مَالِكَ الْمُلكِ",
-            translit:
-              "yā ākhiru yā ẓāhiru yā bāṭinu yā wāli yā muta‛ālu yā barru yā tawwābu yā muntaqimu yā ‛afuwwu yā ra’ūfu yā mālikal mulki",
-            translation:
-              "O Last, O Manifest, O Hidden, O Governor, O Most Exalted, O Source of Goodness, O Accepter of Repentance, O Avenger, O Pardoner, O Compassionate, O Owner of all sovereignty.",
-          }),
-          new DhikrEntryModel({
-            arabic: "يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
-            translit: "yā dhal jalāli wal ikrām",
-            translation: "O Possessor of majesty and honour,",
-          }),
-          new DhikrEntryModel({
-            arabic:
-              "يَا مُقسِطُ يَا جَامِعُ يَا غَنِيُّ يَا مُغنِي يَا مَانِعُ يَا ضَارُّ يَا نَافِعُ يَا نُورُ يَا هَادِي يَا بَدِيعُ يَا بَاقِي يَا وَارِثُ يَا رَشِيدُ يَا صَبُورُ",
-            translit:
-              "yā muqsiṭu yā jāmi‛u yā ghaniyyu yā mughnī yā māni‛u yā ḍārru yā nāfi‛u yā nūru yā hādi yā badī‛u yā bāqi yā wārithu yā rashīdu yā ṣabūru.",
-            translation:
-              "O Equitable, O Gatherer, O Self-Sufficient, O Enricher, O Preventer, O Distresser, O Benefiter, O Light, O Guide, O Incomparable Originator, O Everlasting, O Inheritor, O Guide to the right path, O Patient.",
-          }),
+          new DhikrWordsEntryModel([
+            ["يَا اللَّهُ", "yā Allāhu", "Allah"],
+            ["يَا رَحْمَٰنُ", "yā raḥmānu", "Most Gracious"],
+            ["يَا رَحِيمُ", "yā raḥīmu", "Most Merciful"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مَلِكُ", "yā maliku", "King"],
+            ["يَا قُدُّوسُ", "yā quddūsu", "Most Holy"],
+            ["يَا سَلَامُ", "yā salāmu", "Source of Peace"],
+            ["يَا مُؤْمِنُ", "yā mu’minu", "Granter of Security"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مُهَيمِنُ", "yā muhayminu", "Guardian"],
+            ["يَا عَزِيزُ", "yā ‛azīzu", "Almighty"],
+            ["يَا جَبَّارُ", "yā jabbāru", "Compeller"],
+            ["يَا مُتَكَبِّرُ", "yā mutakabbiru", "Supreme"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا خَالِقُ", "yā khāliqu", "Creator"],
+            ["يَا بَارِئُ", "yā bāri’u", "Originator"],
+            ["يَا مُصَوِّرُ", "yā muṣawwiru", "Fashioner"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا غَفَّارُ", "yā ghaffāru", "Most Forgiving"],
+            ["يَا قَهَّارُ", "yā qahhāru", "Subduer"],
+            ["يَا وَهَّابُ", "yā wahhābu", "Bestower"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا رَزَّاقُ", "yā razzāqu", "Provider"],
+            ["يَا فَتَّاحُ", "yā fattāḥu", "Opener"],
+            ["يَا عَلِيمُ", "yā ‛alīmu", "All-Knowing"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا قَابِضُ", "yā qābiḍu", "Withholder"],
+            ["يَا بَاسِطُ", "yā bāsiṭu", "Expander"],
+            ["يَا خَافِضُ", "yā khāfiḍu", "Abaser"],
+            ["يَا رَافِعُ", "yā rāfi‛u", "Exalter"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مُعِزُّ", "yā mu‛izzu", "Honourer"],
+            ["يَا مُذِلُّ", "yā mudhillu", "Humbler"],
+            ["يَا سَمِيعُ", "yā samī‛u", "All-Hearing"],
+            ["يَا بَصِيرُ", "yā baṣīru", "All-Seeing"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا حَكَمُ", "yā ḥakamu", "Judge"],
+            ["يَا عَدْلُ", "yā ‛adlu", "Just"],
+            ["يَا لَطِيفُ", "yā laṭīfu", "Subtle"],
+            ["يَا خَبِيرُ", "yā khabīru", "All-Aware"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا حَلِيمُ", "yā ḥalīmu", "Forbearing"],
+            ["يَا عَظِيمُ", "yā ‛aẓīmu", "Magnificent"],
+            ["يَا غَفُورُ", "yā ghafūru", "Oft-Forgiving"],
+            ["يَا شَكُورُ", "yā shakūru", "Appreciative"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا عَلِيُّ", "yā ‛aliyyu", "Most High"],
+            ["يَا كَبِيرُ", "yā kabīru", "Great"],
+            ["يَا حَفِيظُ", "yā ḥafīẓu", "Preserver"],
+            ["يَا مُقِيتُ", "yā muqītu", "Sustainer"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا حَسِيبُ", "yā ḥasību", "Reckoner"],
+            ["يَا جَلِيلُ", "yā jalīlu", "Majestic"],
+            ["يَا كَرِيمُ", "yā karīmu", "Generous"],
+            ["يَا رَقِيبُ", "yā raqību", "Watchful"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مُجِيبُ", "yā mujību", "Responsive"],
+            ["يَا وَاسِعُ", "yā wāsi‛u", "Vast"],
+            ["يَا حَكِيمُ", "yā ḥakīmu", "All-Wise"],
+            ["يَا وَدُودُ", "yā wadūdu", "Loving"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مَجِيدُ", "yā majīdu", "Glorious"],
+            ["يَا بَاعِثُ", "yā bā‛ithu", "Resurrector"],
+            ["يَا شَهِيدُ", "yā shahīdu", "Witness"],
+            ["يَا حَقُّ", "yā ḥaqqu", "Truth"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا وَكِيلُ", "yā wakīlu", "Trustee"],
+            ["يَا قَوِيُّ", "yā qawiyyu", "Strong"],
+            ["يَا مَتِينُ", "yā matīnu", "Firm"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا وَلِيُّ", "yā waliyyu", "Protecting Friend"],
+            ["يَا حَمِيدُ", "yā ḥamīdu", "Praiseworthy"],
+            ["يَا مُحْصِي", "yā muḥṣī", "Counter"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مُبْدِئُ", "yā mubdi’u", "Originator"],
+            ["يَا مُعِيدُ", "yā mu‛īdu", "Restorer"],
+            ["يَا مُحْيِي", "yā muḥyī", "Giver of life"],
+            ["يَا مُمِيتُ", "yā mumītu", "Giver of death"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا حَيُّ", "yā ḥayyu", "Ever-Living"],
+            ["يَا قَيُّومُ", "yā qayyūmu", "Self-Sustaining"],
+            ["يَا وَاجِدُ", "yā wājidu", "Finder"],
+            ["يَا مَاجِدُ", "yā mājidu", "Noble"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا وَاحِدُ", "yā wāḥidu", "One"],
+            ["يَا أَحَدُ", "yā aḥadu", "Unique"],
+            ["يَا فَردُ", "yā fardu", "Singular"],
+            ["يَا صَمَدُ", "yā ṣamadu", "Eternal Refuge"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا قَادِرُ", "yā qādiru", "All-Powerful"],
+            ["يَا مُقتَدِرُ", "yā muqtadiru", "Determiner"],
+            ["يَا مُقَدِّمُ", "yā muqaddimu", "Expediter"],
+            ["يَا مُؤَخِّرُ", "yā mu’akh-khiru", "Delayer"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا أَوَّلُ", "yā awwalu", "First"],
+            ["يَا آخِرُ", "yā ākhiru", "Last"],
+            ["يَا ظَاهِرُ", "yā ẓāhiru", "Manifest"],
+            ["يَا بَاطِنُ", "yā bāṭinu", "Hidden"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا وَالِي", "yā wāli", "Governor"],
+            ["يَا مُتَعَالِي", "yā muta‛ālī", "Most Exalted"],
+            ["يَا بَرُّ", "yā barru", "Source of Goodness"],
+            ["يَا تَوَّابُ", "yā tawwābu", "Accepter of Repentance"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مُنْتَقِمُ", "yā muntaqimu", "Avenger"],
+            ["يَا عَفُوُّ", "yā ‛afuwwu", "Pardoner"],
+            ["يَا رَؤُوفُ", "yā ra’ūfu", "Compassionate"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مَالِكَ الْمُلكِ", "yā mālikal mulki", "Owner of all sovereignty"],
+            [
+              "يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+              "yā dhal jalāli wal ikrām",
+              "Possessor of majesty and honour",
+            ],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مُقسِطُ", "yā muqsiṭu", "Equitable"],
+            ["يَا جَامِعُ", "yā jāmi‛u", "Gatherer"],
+            ["يَا غَنِيُّ", "yā ghaniyyu", "Self-Sufficient"],
+            ["يَا مُغنِي", "yā mughnī", "Enricher"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا مَانِعُ", "yā māni‛u", "Preventer"],
+            ["يَا ضَارُّ", "yā ḍārru", "Distresser"],
+            ["يَا نَافِعُ", "yā nāfi‛u", "Benefiter"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا نُورُ", "yā nūru", "Light"],
+            ["يَا هَادِي", "yā hādi", "Guide"],
+            ["يَا بَدِيعُ", "yā badī‛u", "Incomparable Originator"],
+          ]),
+          new DhikrWordsEntryModel([
+            ["يَا بَاقِي", "yā bāqi", "Everlasting"],
+            ["يَا وَارِثُ", "yā wārithu", "Inheritor"],
+            ["يَا رَشِيدُ", "yā rashīdu", "Guide to the right path"],
+            ["يَا صَبُورُ", "yā ṣabūru", "Patient"],
+          ]),
         ],
       }),
       new DhikrModel({

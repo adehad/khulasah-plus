@@ -84,7 +84,7 @@ function extractEntryText(entry: RecitationEntry): {
 /**
  * Extract text from DhikrEntryModel array
  */
-function extractDhikrEntries(entries: DhikrEntryModel[]): {
+function extractDhikrEntries(entries: RecitationEntry[]): {
   arabic: string[];
   translit: string[];
   translation: string[];
@@ -205,7 +205,7 @@ function getModelType(
       if ("verse" in firstEntry) return "quran";
       if ("chorus" in firstEntry || "number" in firstEntry) return "qasida";
       if ("surah" in firstEntry) return "wird";
-      if ("repeat" in firstEntry) return "dhikr";
+      if ("repeat" in firstEntry || "words" in firstEntry) return "dhikr";
     }
   }
   return "unknown";

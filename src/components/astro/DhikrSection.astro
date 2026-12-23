@@ -4,12 +4,14 @@ import {
   DHIKR_COUNTER_THRESHOLD,
   DhikrEntryModel,
   type DhikrModel,
+  DhikrWordsEntryModel,
   QuranDhikrEntryModel,
 } from "@/models/recitation";
 import { repeatDisplay } from "@/utils/repeat";
 import HadithCitation from "./citations/HadithCitation.astro";
 import QuranCitation from "./citations/QuranCitation.astro";
 import DhikrEntry from "./DhikrEntry.astro";
+import DhikrWords from "./DhikrWords.astro";
 import QuranEntry from "./QuranEntry.astro";
 import RepeatNote from "./RepeatNote.astro";
 
@@ -56,6 +58,9 @@ const makeKey = (suffix?: number) => {
           <QuranCitation name={surahName} surah={entry.surah} verses={`${entry.verse}`} />
         </>
       );
+    }
+    if (entry instanceof DhikrWordsEntryModel) {
+      return <DhikrWords words={entry.words} repeatText={groupSuffix} />;
     }
     return (
       <DhikrEntry

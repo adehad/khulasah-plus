@@ -6,6 +6,7 @@ import { NavModel } from "@/models/nav";
 import {
   DhikrEntryModel,
   DhikrModel,
+  DhikrWordsEntryModel,
   ExpandModel,
   QasidaChapterModel,
   QasidaEntryModel,
@@ -58,6 +59,12 @@ const dhikr = new DhikrModel({
       repeat: 33,
       enableCounter: true,
     }),
+    new DhikrWordsEntryModel([
+      ["يَا أَوَّلُ", "yā awwalu", "First"],
+      ["يَا آخِرُ", "yā ākhiru", "Last"],
+      ["يَا ظَاهِرُ", "yā ẓāhiru", "Manifest"],
+      ["يَا بَاطِنُ", "yā bāṭinu", "Hidden"],
+    ]),
     new QuranDhikrEntryModel({
       arabic: "ءَامَنَ ٱلرَّسُولُ",
       translit: "Amana ar-rasul",
