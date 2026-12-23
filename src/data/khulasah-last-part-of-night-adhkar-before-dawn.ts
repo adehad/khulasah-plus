@@ -2585,12 +2585,13 @@ export default [
       }),
     ],
   }),
-  new WirdModel({
+  new QasidaModel({
     title: "Supplications of al-Habib Muhammad bin Abdullah al-Haddar",
     entries: [
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "فَقُل مَعِي نَسْتَغْفِرُ اللَّه مِنْ جَمِيعِ السَّيِّئَات",
             translit: "Faqul ma‛ī nastaghfirullāha min jamī‛is sayyi’āt",
             translation:
@@ -2598,9 +2599,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "تُبْنَا إِلَى اللّه مِنَ الذُّنُوبِ وَمِنَ الْعُيُوبِ وَالتَّبِعَات",
             translit:
               "Tubnā ilallāhi minadh-dhunūbi wa minal ‛uyūbi wattabi‛āt.",
@@ -2609,9 +2611,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "تُبنَا إِلَى اللَّهِ مِنَ الْكَلَام وَالْحَرَكَات وَالسَّكَنَات",
             translit: "Tubnā ilallāhi minal kalāmi wal ḥarakāti wassakanāt",
             translation:
@@ -2619,9 +2622,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "نَسْتَغْفِرُ اللَّهَ الْعَظِيمَ عَدَدَ جَمِيعِ الْخَطَرَات",
             translit: "Nastaghfirullāhal ‛aẓīma ‛adada jamī‛il khaṭarāt",
             translation:
@@ -2629,9 +2633,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "فِي كُلِّ خَطرَةٍ عَدَدَ الْأَشْيَا مَعَ الْمُضَاعَفَات",
             translit: "Fī kulli khaṭaratin ‛adadal ashyā ma‛al muḍā‛afāt",
             translation:
@@ -2639,9 +2644,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "لَنَا وَلِلْأَحْبَابِ وَاهْلِ الدِّين مَاضِيهِمْ وَآت",
             translit: "Lanā wa lil’aḥbābi wa-’ahliddīni māḍīhum wa-‘āt",
             translation:
@@ -2649,9 +2655,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "لِمَا عَلِمنَا أَوْ جَهِلنَا وَلِجَمِيعِ الْغَفَلَات",
             translit: "Limā ‛alimnā aw jahilnā wa lijamī‛il ghafalāt",
             translation:
@@ -2659,9 +2666,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَلِحَرَامٍ أَوْ نَدْبٍ أَوْ مُبَاحٍ وَمَكْرُوهٍ وَوَاجِبَات",
             translit:
               "Wa liḥarāmin aw nadbin aw mubāḥin wa makrūhin wa wājibāt",
@@ -2670,18 +2678,20 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَلِكُلِّ مَا يَعْلَمهُ اللَّهُ مَاضِيَات أَوْ مُقبِلَاتْ",
             translit: "Wa likulli mā ya‛lamuhullāhu māḍiyātin aw muqbilāt",
             translation: "and for all that Allah knows, past or coming.",
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "نَسْتَغْفِرُ اللَّهَ الْعَظِيمَ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَات",
             translit: "Nastaghfirullāhal ‛aẓīma lil mu’minīna wal mu’mināt",
             translation:
@@ -2689,9 +2699,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "يَا اللَّهُ بِهَا يَا اللَّهُ بِهَا يَا اللَّهُ بِحُسْنِ الْخَاتِمَات",
             translit:
               "Yā Allāhu bihā yā Allāhu bihā yā Allāhu biḥusnil khātimāt",
@@ -2700,9 +2711,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "يَا حَافَظُ احْفَظْنَا وَثَبِّتنَا مَعَ أَهْلِ الثَّبَات",
             translit: "Yā ḥāfiẓu iḥfaẓnā wa thabbitnā ma‛a ahlil thabāt",
             translation:
@@ -2710,18 +2722,20 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَاغْفِرْ لَنَا مَا تَعلَمُهْ وَهَب لَنَا كُلَّ الْهِبَات",
             translit: "Waghfir lanā mā ta‛lamuh wa hab lanā kullal hibāt",
             translation: "forgive us what You know, and grant us all gifts.",
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "يَا اللَّه بَدِّل ذُنُوبَنَا حَسَنَات حَتَى التَّابِعَات",
             translit: "Yā Allāhu baddil dhunūbanā ḥasanātin ḥattat tābi‛āt",
             translation:
@@ -2729,9 +2743,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "يَا اللَّه سَمِعْنَا وَأَطَعْنَا فَاهْدِنَا لِلصَّالِحَات",
             translit: "Yā Allāhu sami‛nā wa aṭa‛nā fahdinā liṣṣāliḥāt",
             translation:
@@ -2739,9 +2754,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَآتِنَا يَا رَبَّنَا فِي ذِهْ وَالْأُخْرَى حَسَنَات",
             translit: "Wa ātinā yā Rabbanā fī dhih wal ukhrā ḥasanāt",
             translation:
@@ -2749,18 +2765,20 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَأعْطِنَا حُسْنَ الْيَقِينِ مَعَ كَمَالِ الْعَافِيَات",
             translit: "Wa a‛ṭinā ḥusnal yaqīni ma‛a kamālil ‛āfiyāt",
             translation: "and give us good certainty with perfect well-being",
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "دَائِم وَأَصْلِح مَا فَسَد وَارْفَعْ لِكُلِّ الْمُؤْذِيَات",
             translit: "Dā’imun wa aṣliḥ mā fasad warfa‛ likullil mu’dhiyāt",
             translation:
@@ -2768,9 +2786,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "مِنْكَ الْهِدَايَة وَالْعِنَايَة وَالنَّعَائِمْ سَابِغَات",
             translit: "Minkal hidāyah wal‛ināyah wanna‛ā’im sābighāt",
             translation:
@@ -2778,9 +2797,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَمَا تَشَاؤُه كَانَ فَانْظُرْ بِالْعُيُونِ الرَّاحِمَات",
             translit: "Wa mā tashā’uh kāna fanẓur bil ‛uyūnir rāḥimāt",
             translation:
@@ -2788,9 +2808,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَامْنُنْ إِلَهِي بِالْقَبُول لِأَعْمَالِنَا وَالدَّعَوَات",
             translit: "Wamnun ilāhī bilqabūli li a‛mālinā wadda‛awāt",
             translation:
@@ -2798,9 +2819,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "نَدْخُل مَعَ طَهَ وَآلِه فِي الصُّفُوفِ الْأَوَّلَات",
             translit: "Nadkhul ma‛a ṭāhā wa ālihī fiṣṣufūfil awwalāt",
             translation:
@@ -2808,9 +2830,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "مَعهُمْ وَفِيهِمْ دَائِمًا فِي الدَّارِ ذِهْ وَالْآخِرَات",
             translit: "Ma‛ahum wa fīhim dā’iman fiddāri dhih wal’ākhirāt",
             translation:
@@ -2818,9 +2841,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَاغْفِرْ لِنَاظِمِهَا وَلِلقَارِيْن هُمْ وَالْقَارِيَاتْ",
             translit: "Waghfir lināẓimhā wa lilqārīna hum walqāriyāt",
             translation:
@@ -2828,9 +2852,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَمَنْ سَمِعهَا أَوْ نَشَرهَا وَكَاتِبِين وَكَاتِبَات",
             translit: "Wa man sami‛hā aw nasharhā wa kātibīna wa kātibāt",
             translation:
@@ -2838,9 +2863,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَارْحَمْ وَوَفِّق أُمَّةَ احْمَد وَاهْدِ وَاصْلِحْ لِلنِّيَّات",
             translit: "Warḥam wa waffiq ummataḥmad wahdi waṣliḥ lil niyāt",
             translation:
@@ -2848,9 +2874,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "عَلَيْهِ صَلَّى اللَّهُ وَسَلَّم عَدَّ ذَرِّ الْكَائِنَات",
             translit: "‛Alayhi ṣallallāhu wa sallim ‛adda dharril kā’ināt",
             translation:
@@ -2858,9 +2885,10 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَآلِه وَكُلِّ الْأَنْبِيَا وَالصَّالِحِين وَالصَّالِحَات",
             translit: "Wa ālihī wa kullil ambiyā waṣṣāliḥīna waṣṣāliḥāt",
             translation:
@@ -2868,18 +2896,20 @@ export default [
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "فِي كُلِّ لَحْظَةٍ أَبَدًا عَلَى عِدَادِ اللَّحَظَات",
             translit: "Fī kulli laḥẓatin abadan ‛alā ‛idādal laḥaẓāt",
             translation: "at every moment, forever, to the number of moments,",
           }),
         ],
       }),
-      new DhikrModel({
+      new QasidaVerseModel({
+        chorus: false,
         entries: [
-          new DhikrEntryModel({
+          new QasidaEntryModel({
             arabic: "وَالْحَمْدُ لِلَّه كَمَا يُحِبُّ عَدَّ النِّعَمَات",
             translit: "Walḥamdu lillāhi kamā yuḥibbu ‛addan ni‛amāt",
             translation:
@@ -2887,6 +2917,11 @@ export default [
           }),
         ],
       }),
+    ],
+  }),
+  new WirdModel({
+    title: "",
+    entries: [
       new DhikrModel({
         citations: adadaKhalqih,
         entries: [
