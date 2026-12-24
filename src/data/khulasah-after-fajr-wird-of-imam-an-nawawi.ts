@@ -15,6 +15,7 @@ import {
   tawbah_129_verse,
 } from "@/data/shared/quran-partial";
 import {
+  archivePage,
   fabricated,
   hadith,
   occasion,
@@ -30,6 +31,10 @@ export default [
       "(as written in the 2013, 2018 and 2022 editions of the Khulasah book published by Maktab at-Tawthiq in Dar al-Mustafa ﷺ)",
     entries: [
       new DhikrModel({
+        citations: [
+          archivePage("maslakQarib", "p. 171", 170),
+          archivePage("mukhkhIbadah", "p. 230", 229),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
@@ -41,7 +46,11 @@ export default [
       }),
       new DhikrModel({
         repeat: 3,
-        citations: bismillahOverSelf,
+        citations: [
+          ...bismillahOverSelf,
+          archivePage("maslakQarib", "p. 171", 170),
+          archivePage("mukhkhIbadah", "p. 230", 229),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ",
@@ -76,10 +85,14 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          shamelaPage("ihya", "1/249", 249),
-          ...hadith("bukhari", "6409"),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("ihya", "1/249", 249),
+            ...hadith("bukhari", "6409"),
+          ),
+          archivePage("maslakQarib", "p. 173", 172),
+          archivePage("mukhkhIbadah", "p. 230", 229),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ",
@@ -120,10 +133,14 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          shamelaPage("tabaraniDua", "p. 323", 1152),
-          shamelaPage("ibnSunni", "p. 50", 94),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("tabaraniDua", "p. 323", 1152),
+            shamelaPage("ibnSunni", "p. 50", 94),
+          ),
+          archivePage("maslakQarib", "p. 174", 173),
+          archivePage("mukhkhIbadah", "p. 231", 230),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ عَلَى دِيْنِي وَعَلَى نَفْسِي",
@@ -155,7 +172,11 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: bismillahLaYadurr,
+        citations: [
+          ...bismillahLaYadurr,
+          archivePage("maslakQarib", "p. 175", 174),
+          archivePage("mukhkhIbadah", "p. 231", 230),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -170,11 +191,15 @@ export default [
       }),
       new DhikrModel({
         repeat: 3,
-        citations: partial(
-          shamelaPage("ibnSunni", "p. 307", 657),
-          ...hadith("abudawud", "1525"),
-          ...hadith("adab", "708"),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("ibnSunni", "p. 307", 657),
+            ...hadith("abudawud", "1525"),
+            ...hadith("adab", "708"),
+          ),
+          archivePage("maslakQarib", "p. 175", 174),
+          archivePage("mukhkhIbadah", "p. 231", 230),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ خَيْرِ الْأَسْمَاءِ فِي الْأَرْضِ وَفِي السَّمَاءِ",
@@ -209,7 +234,11 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: refugeFromEvilOfOthers,
+        citations: [
+          ...refugeFromEvilOfOthers,
+          archivePage("maslakQarib", "p. 176", 175),
+          archivePage("mukhkhIbadah", "p. 231", 230),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -246,7 +275,11 @@ export default [
       }),
       ikhlas(3),
       new DhikrModel({
-        citations: partial(...occasion(...hadith("abudawud", "5074"))),
+        citations: [
+          ...partial(...occasion(...hadith("abudawud", "5074"))),
+          archivePage("maslakQarib", "p. 177", 176),
+          archivePage("mukhkhIbadah", "p. 232", 231),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "وَمِثْلَ ذَلِكَ عَنْ يَمِينِي وَأَيْمَانِهِمْ",
@@ -289,7 +322,11 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: bismillahOverSelf,
+        citations: [
+          ...bismillahOverSelf,
+          archivePage("maslakQarib", "p. 178", 177),
+          archivePage("mukhkhIbadah", "p. 232", 231),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ لِي وَلَهُمْ مِنْ خَيْرِكَ بِخَيْرِكَ الَّذِي لَا يَمْلِكُهُ غَيْرُكَ",
@@ -301,10 +338,14 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          shamelaPage("ibnSunni", "p. 307", 657),
-          ...hadith("muslim", "2713b"),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("ibnSunni", "p. 307", 657),
+            ...hadith("muslim", "2713b"),
+          ),
+          archivePage("maslakQarib", "p. 179", 178),
+          archivePage("mukhkhIbadah", "p. 232", 231),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -325,7 +366,11 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(shamelaPage("farajBadShidda", "1/138", 80)),
+        citations: [
+          ...partial(shamelaPage("farajBadShidda", "1/138", 80)),
+          archivePage("maslakQarib", "p. 180", 179),
+          archivePage("mukhkhIbadah", "p. 233", 232),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "حَسْبِيَ الرَّبُ مِنَ الْمَرْبُوبِينَ",
@@ -388,7 +433,11 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(shamelaPage("bayhaqiDalail", "2/195", 716)),
+        citations: [
+          ...partial(shamelaPage("bayhaqiDalail", "2/195", 716)),
+          archivePage("maslakQarib", "p. 181", 180),
+          archivePage("mukhkhIbadah", "p. 233", 232),
+        ],
         entries: [a_raf_196_verse(), isra_45(), isra_46()],
       }),
       new DhikrModel({
@@ -403,11 +452,17 @@ export default [
             ),
           ),
           ...fabricated(...occasion(...hadith("abudawud", "5081"))),
+          archivePage("maslakQarib", "p. 182", 181),
+          archivePage("mukhkhIbadah", "p. 233", 232),
         ],
         entries: [tawbah_129_verse()],
       }),
       new DhikrModel({
-        citations: partial(...hadith("bukhari", "6409")),
+        citations: [
+          ...partial(...hadith("bukhari", "6409")),
+          archivePage("maslakQarib", "p. 183", 182),
+          archivePage("mukhkhIbadah", "p. 233", 232),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -422,7 +477,11 @@ export default [
       new DhikrModel({
         instruction:
           "Then blow lightly, without spitting, to your right (3 times), to your left (3 times), in front of you (3 times), and behind you (3 times).",
-        citations: treasuriesOfBismillah,
+        citations: [
+          ...treasuriesOfBismillah,
+          archivePage("maslakQarib", "p. 183", 182),
+          archivePage("mukhkhIbadah", "p. 234", 233),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "خَبَأْتُ نَفْسِي فِي خَزَائِنِ بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
@@ -508,7 +567,11 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: treasuriesOfBismillah,
+        citations: [
+          ...treasuriesOfBismillah,
+          archivePage("maslakQarib", "p. 185", 184),
+          archivePage("mukhkhIbadah", "p. 234", 233),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ يَا مَنِ اسْمُهُ مَحبُوبٌ",

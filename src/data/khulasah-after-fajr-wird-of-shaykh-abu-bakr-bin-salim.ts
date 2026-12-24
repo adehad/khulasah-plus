@@ -13,6 +13,7 @@ import {
   saffat_181,
   saffat_182,
 } from "@/data/shared/quran-partial";
+import { archivePage, partial } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -20,7 +21,7 @@ export default [
     title: "Wird of Shaykh Abu Bakr bin Salim",
     entries: [
       new DhikrModel({
-        citations: azimSultan,
+        citations: [...azimSultan, archivePage("mukhkhIbadah", "p. 212", 211)],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
@@ -78,7 +79,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: praiseInGratitude,
+        citations: [
+          ...praiseInGratitude,
+          archivePage("mukhkhIbadah", "p. 212", 211),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ لَكَ الْحَمْدُ شُكْرًا",
@@ -148,6 +152,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [archivePage("mukhkhIbadah", "p. 212", 211)],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -160,7 +165,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: fearOfThoseWhoFear,
+        citations: [
+          ...fearOfThoseWhoFear,
+          archivePage("mukhkhIbadah", "p. 213", 212),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -173,7 +181,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: saveFromThoseWhoDoNotFear,
+        citations: [
+          ...saveFromThoseWhoDoNotFear,
+          archivePage("mukhkhIbadah", "p. 213", 212),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بِحَقِّ مَنْ يَخَافُ مِنْكَ نَجِّنَا مِمَّنْ لَا يَخَافُ مِنْكَ",
@@ -185,7 +196,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: eyeThatNeverSleeps,
+        citations: [
+          ...eyeThatNeverSleeps,
+          archivePage("mukhkhIbadah", "p. 213", 212),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بِحَقِّ سَيِّدِنَا مُحَمَّدٍ احْرُسْنَا بِعَيْنِكَ الَّتِي لَا تَنَام",
@@ -210,7 +224,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: closingSalawatAdadaKhalqih,
+        citations: [
+          ...closingSalawatAdadaKhalqih,
+          ...partial(archivePage("mukhkhIbadah", "p. 213", 212)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "وَصَلَّى ٱللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ",
@@ -247,7 +264,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: increaseInReligion,
+        citations: [
+          ...increaseInReligion,
+          archivePage("mukhkhIbadah", "p. 214", 213),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّا نَسْأَلُكَ زِيَادَةً فِي الدِّينِ",
@@ -314,7 +334,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: saffatWithAdadaKhalqih,
+        citations: [
+          ...saffatWithAdadaKhalqih,
+          ...partial(archivePage("mukhkhIbadah", "p. 214", 213)),
+        ],
         entries: [
           saffat_180(),
           saffat_181(),

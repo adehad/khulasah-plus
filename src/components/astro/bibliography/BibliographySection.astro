@@ -21,6 +21,11 @@ const groups = [
     kind: "other",
     note: "A citation here may be a scholar's own supplication or a hadith quoted second-hand.",
   },
+  {
+    heading: "Books of litanies",
+    kind: "litanies",
+    note: "Scholars of the Ba ʿAlawī wrote or collected these. A citation here leads to the scanned page, and shows where a litany is recorded, not that its words are from a hadith.",
+  },
 ].map((group) => ({
   ...group,
   ids: ids.filter((id) => sourceOf(id).kind === group.kind),
