@@ -6,6 +6,7 @@ import {
   QuranModel,
   type WirdModel,
 } from "@/models/recitation";
+import { wirdEntryId } from "@/utils/entry-ids";
 import { slugify } from "@/utils/string";
 import DhikrSection from "./DhikrSection.astro";
 import ExpandSection from "./ExpandSection.astro";
@@ -18,7 +19,6 @@ interface Props {
 }
 
 const { model, index, pagePath } = Astro.props;
-const wirdSlug = model.title ? slugify(model.title) : `${index}`;
 const titleId = model.title ? slugify(model.title) : "";
 const hasAudio = !!model.audio?.url;
 const pageTitle = pageConfigs.find((c) => c.path === pagePath)?.title ?? "";
@@ -55,7 +55,7 @@ const pageTitle = pageConfigs.find((c) => c.path === pagePath)?.title ?? "";
 
   {model.entries.map((entry, i) => {
     const entryNum = i + 1;
-    const elementId = `${wirdSlug}-${entryNum}`;
+    const elementId = wirdEntryId(model, index, i);
 
     if (entry instanceof DhikrModel) {
       return (

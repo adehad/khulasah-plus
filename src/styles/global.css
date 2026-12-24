@@ -307,3 +307,8 @@ kp-sticky-button[variant="verse"] + * > kp-favourite-star.number-star {
 .source-link {
   color: var(--sl-color-primary-700);
 }
+
+/* A number stays on one line with its marks */
+.reference {
+  white-space: nowrap;
+}

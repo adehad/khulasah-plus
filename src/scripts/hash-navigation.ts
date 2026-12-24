@@ -1,7 +1,7 @@
 /**
  * Handles hash navigation for static pages:
  * - Scrolls to the target element on page load and hash change
- * - Auto-expands <details> elements that contain the target
+ * - Auto-expands the target if it is a <details>, and any <details> that contain it
  */
 
 function extractElementId(hash: string): string {
@@ -25,13 +25,11 @@ function navigateToHash() {
   const target = document.getElementById(elementId);
   if (!target) return;
 
-  // Auto-expand any collapsed <details> ancestors
-  let parent: HTMLElement | null = target.parentElement;
-  while (parent) {
-    if (parent.tagName === "DETAILS" && !(parent as HTMLDetailsElement).open) {
-      (parent as HTMLDetailsElement).open = true;
-    }
-    parent = parent.parentElement;
+  // Auto-expand a collapsed <details> target and ancestors
+  let element: HTMLElement | null = target;
+  while (element) {
+    if (element instanceof HTMLDetailsElement) element.open = true;
+    element = element.parentElement;
   }
 
   // Scroll with a small delay to allow layout to settle after expanding

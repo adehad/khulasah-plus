@@ -1,5 +1,6 @@
 ---
 import type { QuranModel } from "@/models/recitation";
+import { entryId } from "@/utils/entry-ids";
 import { repeatDisplay } from "@/utils/repeat";
 import QuranCitation from "./citations/QuranCitation.astro";
 import QuranEntry from "./QuranEntry.astro";
@@ -12,7 +13,7 @@ interface Props {
 }
 
 const { model, index, elementId: providedId } = Astro.props;
-const elementId = providedId ?? `${index + 1}`;
+const elementId = providedId ?? entryId(index);
 
 const firstVerse = model.entries[0]?.verse;
 const lastVerse = model.entries[model.entries.length - 1]?.verse;

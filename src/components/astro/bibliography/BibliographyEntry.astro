@@ -1,11 +1,14 @@
 ---
 import InlineIcon from "@/components/astro/InlineIcon.astro";
 import { type Source, type SourceId, sourceOf } from "@/data/shared/sources";
+import CitedBy from "./CitedBy.astro";
+import type { CitingPage } from "./cited-by";
 
 interface Props {
   id: SourceId;
   /** How many of the cited works are by this author */
   authorWorks: number;
+  citingPages?: CitingPage[];
 }
 
 /** "194-256 AH · 810-870 CE", or only the year that is known */
@@ -17,7 +20,7 @@ function lifespan({ born, died }: Pick<Source, "born" | "died">): string {
   return "";
 }
 
-const { id, authorWorks } = Astro.props;
+const { id, authorWorks, citingPages } = Astro.props;
 const source = sourceOf(id);
 const { name, title, titleArabic, author, about } = source;
 const years = lifespan(source);
@@ -42,6 +45,7 @@ const years = lifespan(source);
     </div>
   </div>
   <p>{about}</p>
+  {citingPages && <CitedBy source={id} pages={citingPages} />}
 </article>
 
 <style>
