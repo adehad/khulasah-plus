@@ -2,15 +2,18 @@ import { css, html, LitElement } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import "@shoelace-style/shoelace/dist/components/tooltip/tooltip.js";
 import type SlTooltip from "@shoelace-style/shoelace/dist/components/tooltip/tooltip.js";
-import type { FavouriteStar } from "@/components/favourite-star";
-import "@/components/favourite-star";
+import type { FavouriteStar } from "@/components/favourites/favourite-star";
+import "@/components/favourites/favourite-star";
+import {
+  currentPageHref,
+  pageTitle,
+} from "@/components/favourites/favourite-href";
 import {
   FAVOURITES_CHANGED,
   type FavouriteNode,
   favourites,
   isFolder,
-} from "@/services/favourites-store";
-import { currentPageHref, pageTitle } from "@/utils/favourite-href";
+} from "@/components/favourites/favourites-store";
 import { LifecycleRegistry } from "@/utils/storage";
 
 /** sl-tooltip's own default gap between the tooltip and its anchor, in px */

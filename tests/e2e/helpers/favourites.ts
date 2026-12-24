@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import type { FavouritesData } from "../../../src/services/favourites-store";
+import type { FavouritesData } from "../../../src/components/favourites/favourites-store";
 
 /**
  * Mirrors FAVOURITES_KEY: importing the store at runtime would load src/utils/paths.ts, whose import.meta.env

@@ -8,7 +8,7 @@ import {
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import type { FavouritesData } from "../../src/services/favourites-store";
+import type { FavouritesData } from "../../src/components/favourites/favourites-store";
 import { seedFavourites } from "../e2e/helpers/favourites";
 
 // Store screenshots for the manifest's screenshots[]. A generator, not a test:

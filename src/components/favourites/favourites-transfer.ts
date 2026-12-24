@@ -10,6 +10,7 @@ import "@shoelace-style/shoelace/dist/components/button/button.js";
 import "@shoelace-style/shoelace/dist/components/dialog/dialog.js";
 
 import { DialogOpenState } from "@/components/dialog-open-state";
+import { exportFileName } from "./favourite-href";
 import {
   type FavouriteNode,
   FavouritesFormatError,
@@ -17,8 +18,7 @@ import {
   type ImportMode,
   isFolder,
   parseFavourites,
-} from "@/services/favourites-store";
-import { exportFileName } from "@/utils/favourite-href";
+} from "./favourites-store";
 
 /** The File System Access picker, where the browser has it (Chromium); lib.dom does not declare it yet. */
 type OpenFilePicker = (options: {

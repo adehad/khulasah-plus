@@ -5,8 +5,8 @@
 
 import { css, html, LitElement, type PropertyValues, svg } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { FAVOURITES_CHANGED, favourites } from "@/services/favourites-store";
 import { LifecycleRegistry } from "@/utils/storage";
+import { FAVOURITES_CHANGED, favourites } from "./favourites-store";
 
 export const FAVOURITE_OPEN = "kp-favourite-open";
 
