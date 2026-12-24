@@ -72,13 +72,13 @@ async function deployNewVersion(root: string) {
   // deploy does for every edited page; this also makes sw.js itself byte-different.
   const swPath = join(root, "sw.js");
   const sw = await readFile(swPath, "utf-8");
-  const indexEntry = /\{"revision":"[0-9a-f]+","url":"\/"\}/;
+  const indexEntry = /\{url:`\/`,revision:`[0-9a-f]+`\}/;
   expect(sw, "built sw.js should precache / with a revision").toMatch(
     indexEntry,
   );
   await writeFile(
     swPath,
-    sw.replace(indexEntry, '{"revision":"new-deploy","url":"/"}'),
+    sw.replace(indexEntry, "{url:`/`,revision:`new-deploy`}"),
   );
 }
 
