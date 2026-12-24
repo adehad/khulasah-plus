@@ -7,6 +7,7 @@ import {
   DhikrWordsEntryModel,
   QuranDhikrEntryModel,
 } from "@/models/recitation";
+import { entryId } from "@/utils/entry-ids";
 import { repeatDisplay } from "@/utils/repeat";
 import HadithCitation from "./citations/HadithCitation.astro";
 import QuranCitation from "./citations/QuranCitation.astro";
@@ -30,7 +31,7 @@ const groupSuffix = repeatDisplay(modelRepeat, model.entries.length).suffix;
 const lineSuffix = (repeat: number) =>
   repeatDisplay(repeat, 1).suffix || groupSuffix;
 
-const elementId = providedId ?? `${index + 1}`;
+const elementId = providedId ?? entryId(index);
 const makeKey = (suffix?: number) => {
   return suffix !== undefined ? `${elementId}-${suffix}` : elementId;
 };

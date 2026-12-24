@@ -1,8 +1,11 @@
 ---
+import { contentModules } from "@/config/content-loader";
+import { pageConfigs } from "@/config/page-config";
 import { SOURCES, type SourceId, sourceOf } from "@/data/shared/sources";
 import BibliographyEntry from "./BibliographyEntry.astro";
 import BibliographyFilter from "./BibliographyFilter.astro";
 import BibliographyLegend from "./BibliographyLegend.astro";
+import { findCitingPages } from "./cited-by";
 
 const ids = Object.keys(SOURCES) as SourceId[];
 const groups = [
@@ -27,6 +30,13 @@ const groups = [
 }));
 
 const worksBy = Map.groupBy(ids, (id) => sourceOf(id).author);
+const citingPages = findCitingPages(
+  pageConfigs.map(({ path, title, contentImportPath }) => ({
+    path,
+    title,
+    content: contentModules.get(contentImportPath) ?? [],
+  })),
+);
 ---
 
 <div class="bibliography">
@@ -45,7 +55,11 @@ const worksBy = Map.groupBy(ids, (id) => sourceOf(id).author);
         {ids.map((id) => <li><a class="work-link" href={`#${id}`}>{sourceOf(id).name}</a></li>)}
       </ul>
       {ids.map((id) => (
-        <BibliographyEntry id={id} authorWorks={worksBy.get(sourceOf(id).author)?.length ?? 0} />
+        <BibliographyEntry
+          id={id}
+          authorWorks={worksBy.get(sourceOf(id).author)?.length ?? 0}
+          citingPages={citingPages.get(id)}
+        />
       ))}
     </section>
   ))}

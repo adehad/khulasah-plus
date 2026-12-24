@@ -87,7 +87,7 @@ if (root && input && scope && scopeName && status) {
   // The back button can lead to an entry that the filter hides
   window.addEventListener("hashchange", () => {
     const target = document.getElementById(location.hash.slice(1));
-    if (!target?.hidden) return;
+    if (!target?.closest("article")?.hidden) return;
     input.value = "";
     applyFilter();
   });

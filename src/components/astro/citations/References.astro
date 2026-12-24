@@ -1,0 +1,20 @@
+---
+import type { Citation } from "@/models/citation";
+import CitationMark from "./CitationMark.astro";
+
+interface Props {
+  /** Citations of one work */
+  citations: Citation[];
+}
+
+const { citations } = Astro.props;
+---
+
+{citations.map(({ ref, url, occasion, partial, fabricated }, i) => (
+  <span class="reference">
+    {occasion && <CitationMark type="occasion" />}
+    {fabricated && <CitationMark type="fabricated" />}
+    {partial && <CitationMark type="partial" />}
+    <Fragment><a class="source-link" href={url} target="_blank" rel="noopener">{ref}</a>{i < citations.length - 1 && ","}</Fragment>
+  </span>
+))}

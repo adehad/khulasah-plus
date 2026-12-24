@@ -1,0 +1,208 @@
+---
+import References from "@/components/astro/citations/References.astro";
+import type { SourceId } from "@/data/shared/sources";
+import { resolveBasePath } from "@/utils/paths";
+import { slugify } from "@/utils/string";
+import type { CitingPage } from "./cited-by";
+
+interface Props {
+  source: SourceId;
+  pages: CitingPage[];
+}
+
+/** A list this short shows every dhikr as soon as it is opened, without a second tap on each page */
+const SHORT_LIST = 8;
+
+const { source, pages } = Astro.props;
+const countOf = ({ sections }: CitingPage) =>
+  sections.reduce((count, { dhikr }) => count + dhikr.length, 0);
+const total = pages.reduce((count, page) => count + countOf(page), 0);
+---
+
+<details class="cited-by" id={`${source}-cited-by`}>
+  <summary>
+    <span>Cited by <strong>{total} dhikr</strong> on {pages.length} {pages.length === 1 ? "page" : "pages"}</span>
+  </summary>
+  {pages.map((page) => (
+    <details id={`${source}-${slugify(page.path)}`} open={total <= SHORT_LIST}>
+      <summary>
+        <span class="page">
+          {page.parent && <small>{page.parent}</small>}
+          {page.title}
+        </span>
+        <span class="count">{countOf(page)}</span>
+      </summary>
+      {page.sections.map(({ title, dhikr }) => (
+        <>
+          {title && title !== page.title && <h4>{title}</h4>}
+          <ul>
+            {dhikr.map(({ elementId, number, arabic, translation, citations }) => (
+              <li>
+                <a href={resolveBasePath(`/${page.path}/#${elementId}`)}>
+                  <b>{number}</b>
+                  <bdi lang="ar" dir="rtl">{arabic}</bdi>
+                  <small>{translation}</small>
+                </a>
+                <div><References citations={citations} /></div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </details>
+  ))}
+</details>
+
+<script>
+  import "./cited-by-address";
+</script>
+
+<!-- Global, under .cited-by: scoping would add an attribute to thousands of elements and double the page's size -->
+<style is:global>
+  .cited-by {
+    margin-top: 0.75rem;
+
+    /* Leaves room for the work's name and author above its list */
+    scroll-margin-top: calc(var(--filter-height) + 13rem);
+
+    details {
+      scroll-margin-top: var(--filter-height);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      line-height: 1.3;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* The chevron: two sides of a small square, turned */
+    summary::before {
+      flex-shrink: 0;
+      width: 0.45rem;
+      height: 0.45rem;
+      margin-inline-start: 0.25rem;
+      border: solid var(--sl-color-neutral-600);
+      border-width: 1.5px 1.5px 0 0;
+      content: "";
+      rotate: 45deg;
+    }
+
+    &[open] > summary::before,
+    [open] > summary::before {
+      rotate: 135deg;
+    }
+
+    summary:hover,
+    li > a:hover {
+      background-color: var(--sl-color-primary-50);
+    }
+
+    summary:focus-visible,
+    li > a:focus-visible {
+      outline: 2px solid var(--sl-color-primary-600);
+      outline-offset: -2px;
+    }
+
+    details {
+      border-top: 1px solid var(--sl-color-neutral-200);
+    }
+
+    details > summary {
+      padding: 0.35rem 0;
+    }
+
+    details[open] > summary .page {
+      font-weight: 600;
+    }
+
+    .page {
+      flex: 1;
+      min-width: 0;
+    }
+
+    small {
+      display: block;
+      color: var(--sl-color-neutral-600);
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    .count {
+      min-width: 1.75rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background-color: var(--sl-color-primary-100);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    h4 {
+      padding: 0.5rem 0 0.25rem;
+      color: var(--sl-color-primary-700);
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-top: 1px solid var(--sl-color-neutral-100);
+    }
+
+    li > a {
+      display: grid;
+      flex: 1;
+      grid-template-columns: 1.25rem minmax(0, 1fr);
+      column-gap: 0.6rem;
+      align-items: center;
+      min-width: 0;
+      padding: 0.35rem 0;
+      line-height: 1.5;
+    }
+
+    b {
+      grid-row: span 2;
+      color: var(--sl-color-neutral-600);
+      font-size: 0.8rem;
+      font-weight: 400;
+      text-align: end;
+    }
+
+    bdi,
+    li small {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    bdi {
+      font-family: var(--preferred-arabic-font-family), "Amiri", serif;
+      font-size: 1.2rem;
+      line-height: 1.7;
+    }
+
+    li > div {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      column-gap: 0.25rem;
+      max-width: 7rem;
+      font-size: 0.85rem;
+    }
+
+    .source-link {
+      display: inline-block;
+      min-width: 1.5rem;
+      line-height: 1.75rem;
+    }
+  }
+</style>
