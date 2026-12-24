@@ -15,29 +15,26 @@ import { styleMap } from "lit/directives/style-map.js";
 import "@shoelace-style/shoelace/dist/components/button/button.js";
 import "@shoelace-style/shoelace/dist/components/color-picker/color-picker.js";
 import "@shoelace-style/shoelace/dist/components/input/input.js";
-import "@/components/favourites-node-dialog";
-import "@/components/favourites-transfer";
+import "./favourites-node-dialog";
+import "./favourites-transfer";
 
 import type SlButton from "@shoelace-style/shoelace/dist/components/button/button.js";
 import type SlInput from "@shoelace-style/shoelace/dist/components/input/input.js";
-import { FOLDER_SWATCHES } from "@/components/favourite-folders";
-import { TileDrag } from "@/components/favourites-drag";
-import {
-  FolderNavigation,
-  folderUrl,
-} from "@/components/favourites-navigation";
-import type { FavouritesNodeDialog } from "@/components/favourites-node-dialog";
-import { favouritesPageStyles } from "@/components/favourites-page.styles";
+import { resolveBasePath } from "@/utils/paths";
+import { LifecycleRegistry } from "@/utils/storage";
+import { FOLDER_SWATCHES } from "./favourite-folders";
+import { hrefToUrl, toFavouriteHref } from "./favourite-href";
+import { TileDrag } from "./favourites-drag";
+import { FolderNavigation, folderUrl } from "./favourites-navigation";
+import type { FavouritesNodeDialog } from "./favourites-node-dialog";
+import { favouritesPageStyles } from "./favourites-page.styles";
 import {
   FAVOURITES_CHANGED,
   type FavouriteFolder,
   type FavouriteNode,
   favourites,
   isFolder,
-} from "@/services/favourites-store";
-import { hrefToUrl, toFavouriteHref } from "@/utils/favourite-href";
-import { resolveBasePath } from "@/utils/paths";
-import { LifecycleRegistry } from "@/utils/storage";
+} from "./favourites-store";
 
 /** Bootstrap Icons "folder-fill", "grip-vertical" and "pencil", inlined like the stars in favourite-star.ts. */
 const FOLDER_ICON = svg`<path d="M9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.825a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3m-8.322.12q.322-.119.684-.12h5.396l-.707-.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981z"/>`;

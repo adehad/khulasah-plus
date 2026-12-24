@@ -5,10 +5,7 @@
  * the tree is small enough that copying is cheaper than the bugs shared references would invite.
  */
 
-import {
-  isSiteFavouriteHref,
-  normaliseFavouriteHref,
-} from "@/utils/favourite-href";
+import { isSiteFavouriteHref, normaliseFavouriteHref } from "./favourite-href";
 
 export const FAVOURITES_KEY = "kp-favourites";
 export const FAVOURITES_CHANGED = "favourites-changed";
@@ -23,7 +20,7 @@ const HEX_COLOUR = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 export interface FavouriteItem {
   id: string;
   title: string;
-  /** Base-relative page path plus optional "#anchor"; see src/utils/favourite-href.ts. */
+  /** Base-relative page path plus optional "#anchor". */
   href: string;
 }
 

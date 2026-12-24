@@ -11,7 +11,7 @@ import "@shoelace-style/shoelace/dist/components/option/option.js";
 import {
   DEFAULT_FOLDER_COLOUR,
   type FavouriteFolder,
-} from "@/services/favourites-store";
+} from "./favourites-store";
 
 /** The first swatch is the default colour for new folders. */
 export const FOLDER_SWATCHES = [

@@ -22,13 +22,13 @@ import {
   parentOptionOf,
   renderFolderOptions,
   TOP_LEVEL,
-} from "@/components/favourite-folders";
+} from "./favourite-folders";
 import {
   type FavouriteFolder,
   type FavouriteNode,
   favourites,
   isFolder,
-} from "@/services/favourites-store";
+} from "./favourites-store";
 
 export const NODE_DIALOG_CLOSED = "kp-node-dialog-closed";
 

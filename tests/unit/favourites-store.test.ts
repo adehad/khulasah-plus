@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { favouriteHrefToUrl } from "../../src/components/favourites/favourite-href";
 import {
   createFavouritesStore,
   DEFAULT_FOLDER_COLOUR,
@@ -7,8 +8,7 @@ import {
   type FavouriteFolder,
   FavouritesFormatError,
   parseFavourites,
-} from "../../src/services/favourites-store";
-import { favouriteHrefToUrl } from "../../src/utils/favourite-href";
+} from "../../src/components/favourites/favourites-store";
 
 function memoryBackend(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));

@@ -3,7 +3,7 @@ import {
   exportFileName,
   favouriteHrefToUrl,
   toFavouriteHref,
-} from "../../src/utils/favourite-href";
+} from "../../src/components/favourites/favourite-href";
 
 const site = { origin: "https://khulasah.example", base: "/plus/" };
 

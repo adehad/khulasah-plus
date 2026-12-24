@@ -13,6 +13,7 @@ import "@shoelace-style/shoelace/dist/components/input/input.js";
 import "@shoelace-style/shoelace/dist/components/select/select.js";
 
 import { DialogOpenState } from "@/components/dialog-open-state";
+import { LifecycleRegistry } from "@/utils/storage";
 import {
   FOLDER_SWATCHES,
   type FolderEntry,
@@ -21,13 +22,9 @@ import {
   parentOptionOf,
   renderFolderOptions,
   TOP_LEVEL,
-} from "@/components/favourite-folders";
-import {
-  FAVOURITE_OPEN,
-  type FavouriteOpenDetail,
-} from "@/components/favourite-star";
-import { favourites } from "@/services/favourites-store";
-import { LifecycleRegistry } from "@/utils/storage";
+} from "./favourite-folders";
+import { FAVOURITE_OPEN, type FavouriteOpenDetail } from "./favourite-star";
+import { favourites } from "./favourites-store";
 
 @customElement("kp-favourite-dialog")
 export class FavouriteDialog extends LitElement {

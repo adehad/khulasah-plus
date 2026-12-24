@@ -9,7 +9,7 @@ import {
   type FavouriteFolder,
   type FavouriteNode,
   isFolder,
-} from "@/services/favourites-store";
+} from "./favourites-store";
 
 const FOLDER_PARAM = "folder";
 

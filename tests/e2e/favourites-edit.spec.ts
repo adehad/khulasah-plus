@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import type {
   FavouriteNode,
   FavouritesData,
-} from "../../src/services/favourites-store";
+} from "../../src/components/favourites/favourites-store";
 import { readFavourites, seedFavourites } from "./helpers/favourites";
 
 const SEED: FavouritesData = {
