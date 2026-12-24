@@ -3,7 +3,7 @@ import {
   entrustToAllah,
   servantAndMessengerSalawat,
 } from "@/data/shared/hadith";
-import { partial, shamelaPage } from "@/models/citation";
+import { archivePage, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -66,7 +66,13 @@ export default [
     title: "Imam al-Haddad's Dua after Surah Yasin",
     entries: [
       new DhikrModel({
-        citations: entrustToAllah,
+        citations: [
+          ...entrustToAllah,
+          ...occasion(
+            archivePage("maslakQarib", "p. 146", 145),
+            archivePage("mukhkhIbadah", "p. 221", 220),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -107,7 +113,13 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: beautifyWithAfiyah,
+        citations: [
+          ...beautifyWithAfiyah,
+          ...occasion(
+            archivePage("maslakQarib", "p. 147", 146),
+            archivePage("mukhkhIbadah", "p. 222", 221),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ جَمِّلنَا بِالْعَافِيَةِ وَالسَّلَامَةِ",
@@ -128,10 +140,16 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          shamelaPage("musnadShamiyyin", "3/234", 2936),
-          shamelaPage("majmaAlZawaid", "10/210", 3272),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("musnadShamiyyin", "3/234", 2936),
+            shamelaPage("majmaAlZawaid", "10/210", 3272),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 147", 146),
+            archivePage("mukhkhIbadah", "p. 222", 221),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -160,7 +178,13 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: servantAndMessengerSalawat,
+        citations: [
+          ...servantAndMessengerSalawat,
+          ...occasion(
+            archivePage("maslakQarib", "p. 148", 147),
+            archivePage("mukhkhIbadah", "p. 222", 221),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:

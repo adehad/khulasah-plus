@@ -24,7 +24,13 @@ import {
   saffat_181,
   saffat_182,
 } from "@/data/shared/quran-partial";
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import {
   DhikrEntryModel,
   DhikrModel,
@@ -41,13 +47,16 @@ export default [
       "Adhkar in the latter part of the night after concluding the Witr prayer",
     entries: [
       new DhikrModel({
-        citations: occasion(
-          ...hadith("nasai", "1699"),
-          ...hadith("abudawud", "1430"),
-          shamelaPage("ihya", "1/342", 342),
-          shamelaPage("tuhfatDhakirin", "p. 198", 194),
-          ...hadith("hisn", "119"),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("nasai", "1699"),
+            ...hadith("abudawud", "1430"),
+            shamelaPage("ihya", "1/342", 342),
+            shamelaPage("tuhfatDhakirin", "p. 198", 194),
+            ...hadith("hisn", "119"),
+          ),
+          ...occasion(archivePage("maslakQarib", "p. 39", 38)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ الْمَلِكِ الْقُدُّوسِ",
@@ -64,6 +73,7 @@ export default [
             ...hadith("muslim", "487a"),
             shamelaPage("ibnSunni", "p. 595", 1229),
           ),
+          ...occasion(archivePage("maslakQarib", "p. 39", 38)),
         ],
         entries: [
           new DhikrEntryModel({
@@ -100,6 +110,7 @@ export default [
             shamelaPage("adhkar", "p. 174", 221),
           ),
           ...hadith("muslim", "486"),
+          ...occasion(archivePage("maslakQarib", "p. 39", 38)),
         ],
         entries: [
           new DhikrEntryModel({
@@ -132,10 +143,13 @@ export default [
       }),
       new DhikrModel({
         repeat: 40,
-        citations: partial(
-          ...hadith("tirmidhi", "3505"),
-          shamelaPage("hakim", "3/41", 1252),
-        ),
+        citations: [
+          ...partial(
+            ...hadith("tirmidhi", "3505"),
+            shamelaPage("hakim", "3/41", 1252),
+          ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 40", 39))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا حَيُّ يَا قَيُّومُ",
@@ -310,10 +324,16 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...hadith("tirmidhi", "3507"),
-          ...hadith("bukhari", "2736"),
-        ),
+        citations: [
+          ...partial(
+            ...hadith("tirmidhi", "3507"),
+            ...hadith("bukhari", "2736"),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 52", 51),
+            archivePage("mukhkhIbadah", "p. 10", 9),
+          ),
+        ],
         entries: [
           new DhikrWordsEntryModel([
             ["يَا اللَّهُ", "yā Allāhu", "Allah"],
@@ -758,11 +778,14 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...hadith("bukhari", "6389"),
-          ...hadith("muslim", "126"),
-          ...hadith("bukhari", "4008"),
-        ),
+        citations: [
+          ...partial(
+            ...hadith("bukhari", "6389"),
+            ...hadith("muslim", "126"),
+            ...hadith("bukhari", "4008"),
+          ),
+          ...occasion(archivePage("maslakQarib", "p. 56", 55)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ",
@@ -3138,6 +3161,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [archivePage("mukhkhIbadah", "p. 212", 211)],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -3150,7 +3174,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: fearOfThoseWhoFear,
+        citations: [
+          ...fearOfThoseWhoFear,
+          archivePage("mukhkhIbadah", "p. 213", 212),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -3163,7 +3190,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: saveFromThoseWhoDoNotFear,
+        citations: [
+          ...saveFromThoseWhoDoNotFear,
+          archivePage("mukhkhIbadah", "p. 213", 212),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بِحَقِّ مَنْ يَخَافُ مِنْكَ نَجِّنَا مِمَّنْ لَا يَخَافُ مِنْكَ",
@@ -3175,7 +3205,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: eyeThatNeverSleeps,
+        citations: [
+          ...eyeThatNeverSleeps,
+          archivePage("mukhkhIbadah", "p. 213", 212),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ بِحَقِّ سَيِّدِنَا مُحَمَّدٍ احْرُسْنَا بِعَيْنِكَ الَّتِي لَا تَنَام",
@@ -3200,7 +3233,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: closingSalawatAdadaKhalqih,
+        citations: [
+          ...closingSalawatAdadaKhalqih,
+          ...partial(archivePage("mukhkhIbadah", "p. 213", 212)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "وَصَلَّى ٱللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ",
@@ -3237,7 +3273,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: increaseInReligion,
+        citations: [
+          ...increaseInReligion,
+          archivePage("mukhkhIbadah", "p. 214", 213),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّا نَسْأَلُكَ زِيَادَةً فِي الدِّينِ",
@@ -3304,7 +3343,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: saffatWithAdadaKhalqih,
+        citations: [
+          ...saffatWithAdadaKhalqih,
+          ...partial(archivePage("mukhkhIbadah", "p. 214", 213)),
+        ],
         entries: [
           saffat_180(),
           saffat_181(),

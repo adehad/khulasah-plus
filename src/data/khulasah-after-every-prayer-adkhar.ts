@@ -20,7 +20,13 @@ import {
   saffat_181,
   saffat_182,
 } from "@/data/shared/quran-partial";
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { NavModel } from "@/models/nav";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
@@ -37,7 +43,10 @@ export default [
             repeat: 3,
           }),
         ],
-        citations: istighfarAfterPrayer,
+        citations: [
+          ...istighfarAfterPrayer,
+          ...occasion(archivePage("maslakQarib", "p. 99", 98)),
+        ],
       }),
       new DhikrModel({
         entries: [
@@ -73,23 +82,26 @@ export default [
               "Blessed and Exalted are You, O Possessor of Majesty and Honour.",
           }),
         ],
-        citations: partial(
-          ...occasion(
-            ...hadith("muslim", "591", "592a"),
-            ...hadith("abudawud", "1512"),
-            ...hadith("tirmidhi", "298", "300"),
-            ...hadith("nasai", "1337", "1338"),
-            ...hadith("ibnmajah", "924", "928"),
-            shamelaPage("qutAlQulub", "1/16", 10),
-            shamelaPage("bidayatAlHidayah", "p. 36", 12),
-            shamelaPage("ihya", "1/333", 333),
-            ...hadith("hisn", "66"),
-            shamelaPage("wabilSayyib", "p. 283", 330),
-            ...hadith("riyadussalihin", "1415"),
-            shamelaPage("kalimTayyib", "p. 52", 39),
-            shamelaPage("adhkar", "p. 150", 192),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("muslim", "591", "592a"),
+              ...hadith("abudawud", "1512"),
+              ...hadith("tirmidhi", "298", "300"),
+              ...hadith("nasai", "1337", "1338"),
+              ...hadith("ibnmajah", "924", "928"),
+              shamelaPage("qutAlQulub", "1/16", 10),
+              shamelaPage("bidayatAlHidayah", "p. 36", 12),
+              shamelaPage("ihya", "1/333", 333),
+              ...hadith("hisn", "66"),
+              shamelaPage("wabilSayyib", "p. 283", 330),
+              ...hadith("riyadussalihin", "1415"),
+              shamelaPage("kalimTayyib", "p. 52", 39),
+              shamelaPage("adhkar", "p. 150", 192),
+            ),
           ),
-        ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 99", 98))),
+        ],
       }),
       new DhikrModel({
         entries: [
@@ -119,6 +131,7 @@ export default [
               shamelaPage("ihya", "1/334", 334),
             ),
           ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 99", 98))),
         ],
       }),
       new DhikrModel({
@@ -142,6 +155,7 @@ export default [
             shamelaPage("tuhfatDhakirin", "p. 184", 180),
           ),
           ...hadith("nasai", "1303"),
+          ...occasion(archivePage("maslakQarib", "p. 99", 98)),
         ],
       }),
       new DhikrModel({
@@ -214,6 +228,7 @@ export default [
           ),
           ...hadith("tirmidhi", "3553"),
           ...partial(...hadith("bukhari", "6403"), ...hadith("muslim", "2693")),
+          ...occasion(archivePage("maslakQarib", "p. 98", 97)),
         ],
       }),
       new DhikrModel({
@@ -313,6 +328,7 @@ export default [
             shamelaPage("ahmad", "27/81", 13021),
             shamelaPage("hakim", "3/25", 1236),
           ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 100", 99))),
         ],
       }),
       new DhikrModel({
@@ -398,18 +414,21 @@ export default [
             translation: "And He has power over all things.",
           }),
         ],
-        citations: partial(
-          ...occasion(
-            ...hadith("bukhari", "843"),
-            ...hadith("muslim", "595a", "597a"),
-            ...hadith("abudawud", "1504"),
-            ...hadith("tirmidhi", "3412"),
-            ...hadith("nasai", "1349"),
-            ...hadith("ibnmajah", "927"),
-            ...hadith("hisn", "72"),
-            shamelaPage("adhkar", "p. 174", 220),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("bukhari", "843"),
+              ...hadith("muslim", "595a", "597a"),
+              ...hadith("abudawud", "1504"),
+              ...hadith("tirmidhi", "3412"),
+              ...hadith("nasai", "1349"),
+              ...hadith("ibnmajah", "927"),
+              ...hadith("hisn", "72"),
+              shamelaPage("adhkar", "p. 174", 220),
+            ),
           ),
-        ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 101", 100))),
+        ],
       }),
       new DhikrModel({
         instruction:
@@ -491,6 +510,7 @@ export default [
         citations: [
           ...hadith("tirmidhi", "3577"),
           ...partial(...hadith("abudawud", "1517")),
+          ...occasion(archivePage("maslakQarib", "p. 98", 97)),
         ],
       }),
       new DhikrModel({
@@ -569,10 +589,13 @@ export default [
             repeat: 7,
           }),
         ],
-        citations: occasion(
-          ...hadith("abudawud", "5079"),
-          shamelaPage("ahmad", "29/592", 14547),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "5079"),
+            shamelaPage("ahmad", "29/592", 14547),
+          ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 98", 97))),
+        ],
       }),
       new DhikrModel({
         citations: partial(

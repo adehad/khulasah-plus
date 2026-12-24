@@ -1,6 +1,12 @@
 import { saveFromPunishment } from "@/data/shared/hadith";
 import { falaq, ikhlas, kafirun, nas } from "@/data/shared/quran";
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -11,18 +17,21 @@ export default [
       new DhikrModel({
         instruction:
           "Perform ablution. Come to your bed. Beat the dust off it (3 times). Lie on your right side facing the qibla, with a pure heart, free of deceit and malice, and say repentantly:",
-        citations: partial(
-          ...occasion(
-            ...hadith("bukhari", "6320"),
-            ...hadith("tirmidhi", "3401"),
-            ...hadith("riyadussalihin", "1460"),
-            shamelaPage("adhkar", "p. 176", 223),
-            shamelaPage("tuhfatDhakirin", "p. 128", 124),
-            ...hadith("hisn", "102"),
-            shamelaPage("kalimTayyib", "p. 27", 14),
-            shamelaPage("wabilSayyib", "p. 249", 296),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("bukhari", "6320"),
+              ...hadith("tirmidhi", "3401"),
+              ...hadith("riyadussalihin", "1460"),
+              shamelaPage("adhkar", "p. 176", 223),
+              shamelaPage("tuhfatDhakirin", "p. 128", 124),
+              ...hadith("hisn", "102"),
+              shamelaPage("kalimTayyib", "p. 27", 14),
+              shamelaPage("wabilSayyib", "p. 249", 296),
+            ),
           ),
-        ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 312", 311))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي",
@@ -55,7 +64,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: saveFromPunishment,
+        citations: [
+          ...saveFromPunishment,
+          ...occasion(archivePage("maslakQarib", "p. 314", 313)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
@@ -172,6 +184,7 @@ export default [
             shamelaPage("firdaws", "1/495", 491),
             ...hadith("abudawud", "5074"),
           ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 316", 315))),
         ],
         entries: [
           new DhikrEntryModel({
@@ -226,16 +239,19 @@ export default [
       nas(),
       new DhikrModel({
         repeat: 3,
-        citations: partial(
-          ...occasion(
-            ...hadith("tirmidhi", "3397"),
-            ...hadith("bukhari", "6318"),
-            ...hadith("muslim", "2727a"),
-            shamelaPage("wabilSayyib", "p. 252", 299),
-            shamelaPage("ihya", "1/311", 311),
-            shamelaPage("kalimTayyib", "p. 29", 16),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("tirmidhi", "3397"),
+              ...hadith("bukhari", "6318"),
+              ...hadith("muslim", "2727a"),
+              shamelaPage("wabilSayyib", "p. 252", 299),
+              shamelaPage("ihya", "1/311", 311),
+              shamelaPage("kalimTayyib", "p. 29", 16),
+            ),
           ),
-        ),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 314", 313))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ اللَّهِ",
@@ -267,7 +283,10 @@ export default [
       }),
       new DhikrModel({
         instruction: "Then place your right hand under your cheek and say:",
-        citations: saveFromPunishment,
+        citations: [
+          ...saveFromPunishment,
+          ...occasion(archivePage("maslakQarib", "p. 314", 313)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
@@ -298,6 +317,7 @@ export default [
               shamelaPage("wabilSayyib", "p. 253", 300),
             ),
           ),
+          ...occasion(archivePage("maslakQarib", "p. 315", 314)),
         ],
         entries: [
           new DhikrEntryModel({

@@ -11,7 +11,13 @@ import {
   saffat_181,
   saffat_182,
 } from "@/data/shared/quran-partial";
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -21,7 +27,10 @@ export default [
       "Wird of Imam Abu Bakr as-Sakran bin Shaykh Abdur Rahman as-Saqqaf",
     entries: [
       new DhikrModel({
-        citations: partial(...hadith("bukhari", "5736")),
+        citations: [
+          ...partial(...hadith("bukhari", "5736")),
+          archivePage("mukhkhIbadah", "p. 206", 205),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ. اللَّهُمَّ إِنِّي احْتَطْتُ بِدَرْبِ اللَّهِ",
@@ -74,6 +83,7 @@ export default [
         citations: [
           ...partial(...occasion(...hadith("hisn", "75"))),
           ...partial(...hadith("bukhari", "2311"), ...hadith("muslim", "810")),
+          archivePage("mukhkhIbadah", "p. 206", 205),
         ],
         entries: [
           new DhikrEntryModel({
@@ -113,6 +123,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [archivePage("mukhkhIbadah", "p. 207", 206)],
         entries: [
           new DhikrEntryModel({
             arabic: "تَتَرَّسْنَا بِاللَّهِ",
@@ -123,7 +134,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(shamelaPage("hayatHayawan", "2/537", 1053)),
+        citations: [
+          ...partial(shamelaPage("hayatHayawan", "2/537", 1053)),
+          archivePage("mukhkhIbadah", "p. 207", 206),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "مِنْ عَدُوِّنَا وَعَدُوِّ اللَّهِ مِنْ سَاقِ عَرْشِ اللَّهِ",
@@ -162,6 +176,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [archivePage("mukhkhIbadah", "p. 207", 206)],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -217,6 +232,7 @@ export default [
         ],
       }),
       new DhikrModel({
+        citations: [archivePage("mukhkhIbadah", "p. 208", 207)],
         entries: [
           new DhikrEntryModel({
             arabic: "وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ",

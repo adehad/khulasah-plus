@@ -1,4 +1,10 @@
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -20,6 +26,7 @@ export default [
               ...hadith("hisn", "13"),
             ),
           ),
+          ...occasion(archivePage("maslakQarib", "p. 20", 19)),
         ],
         entries: [
           new DhikrEntryModel({
@@ -57,6 +64,7 @@ export default [
               shamelaPage("tuhfatDhakirin", "p. 147", 143),
             ),
           ),
+          ...occasion(archivePage("maslakQarib", "p. 20", 19)),
         ],
         entries: [
           new DhikrEntryModel({
