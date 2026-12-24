@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import sitemap from "@astrojs/sitemap";
-import AstroPWA from "@vite-pwa/astro";
+import { AstroPWAIntegration } from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
 import { shoelaceIcons } from "./src/integrations/shoelace-icons";
 
@@ -21,6 +21,9 @@ export default defineConfig({
   site: "https://khulasah-plus.adehad.workers.dev",
   base: process.env.ASTRO_BASE || undefined,
   output: "static",
+  // Astro's "jsx" mode drops the space between inline elements on separate lines, which joins
+  // Quran verses to their verse marks.
+  compressHTML: true,
   integrations: [
     // Gallery route lives in tests/visual/ and is injected only when Playwright asks for it,
     // so normal `bun run build` never emits it.
@@ -43,13 +46,13 @@ export default defineConfig({
       filter: (page) => !page.includes("/component-gallery"),
     }),
     shoelaceIcons(),
-    AstroPWA({
-      strategies: "injectManifest",
+    AstroPWAIntegration({
+      strategies: "buildSW",
       // The build bundles the worker's workbox imports into dist/sw.js, so installing it needs no CDN.
-      srcDir: "src",
-      filename: "sw.ts",
-      injectManifest: {
-        minify: true,
+      filename: "sw.js",
+      minify: true,
+      buildSW: {
+        swSrc: "src/sw.ts",
         globPatterns: ["**/*.{html,js,css,json,png,ico,svg,woff,woff2}"],
         globIgnores: [
           "search-index.json", // Too large for precache — runtime cached via StaleWhileRevalidate in sw.js
@@ -60,8 +63,6 @@ export default defineConfig({
       manifest: false,
       devOptions: {
         enabled: true,
-        // Dev serves the worker unbundled, so its workbox imports need a module worker.
-        type: "module",
       },
     }),
   ],
