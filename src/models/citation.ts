@@ -47,6 +47,24 @@ export function shamelaPage(
   };
 }
 
+/**
+ * Cites a page of the scan on archive.org.
+ *
+ * @param ref - The printed page, e.g. "p. 154".
+ * @param scan - The scan's index in its archive.org URL, counted from 0.
+ */
+export function archivePage(
+  source: SourceWith<"archiveItem">,
+  ref: string,
+  scan: number,
+): Citation {
+  return {
+    source,
+    ref,
+    url: `https://archive.org/details/${SOURCES[source].archiveItem}/page/n${scan}/mode/1up`,
+  };
+}
+
 export function partial(...citations: Citation[]): Citation[] {
   return citations.map((citation) => ({ ...citation, partial: true }));
 }

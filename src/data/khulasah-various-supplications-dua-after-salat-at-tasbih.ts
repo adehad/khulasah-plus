@@ -1,4 +1,4 @@
-import { occasion, partial, shamelaPage } from "@/models/citation";
+import { archivePage, occasion, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -6,7 +6,10 @@ export default [
     title: "Dua after Salat at-Tasbih",
     entries: [
       new DhikrModel({
-        citations: occasion(shamelaPage("hilya", "1/26", 24)),
+        citations: [
+          ...occasion(shamelaPage("hilya", "1/26", 24)),
+          archivePage("mukhkhIbadah", "p. 416", 415),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ تَوْفِيقَ أَهْلِ الْهُدَى",
@@ -57,9 +60,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...occasion(shamelaPage("tabaraniAwsat", "3/14", 2394)),
-        ),
+        citations: [
+          ...partial(...occasion(shamelaPage("tabaraniAwsat", "3/14", 2394))),
+          ...partial(archivePage("mukhkhIbadah", "p. 416", 415)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مَخَافَةً تَحْجُزُنِي عَنْ مَعَاصِيكَ",

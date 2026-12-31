@@ -16,7 +16,13 @@ import {
   nas,
 } from "@/data/shared/quran";
 import { baqarah_128 } from "@/data/shared/quran-partial";
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export const wird = [
@@ -30,6 +36,10 @@ export const wird = [
     },
     entries: [
       new DhikrModel({
+        citations: [
+          archivePage("wasilatIbad", "p. 233", 116),
+          archivePage("mukhkhIbadah", "p. 252", 251),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "الفَاتِحَة إِلَى حَضْرَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى ٱللَّهُ عَلَيهِ وَسَلَّم",
@@ -58,6 +68,8 @@ export const wird = [
           ),
           ...hadith("tirmidhi", "3474", "3553"),
           ...partial(...hadith("bukhari", "6403"), ...hadith("muslim", "2693")),
+          archivePage("wasilatIbad", "p. 234", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
         ],
         entries: [
           new DhikrEntryModel({
@@ -72,7 +84,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: fourPhrases,
+        citations: [
+          ...fourPhrases,
+          archivePage("wasilatIbad", "p. 234", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ ٱللَّهِ وَٱلْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا ٱللَّهُ وَٱللَّهُ أَكْبَرُ",
@@ -85,7 +101,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: tasbihAzim,
+        citations: [
+          ...tasbihAzim,
+          archivePage("wasilatIbad", "p. 234", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سُبْحَانَ ٱللَّهِ وَبِحَمْدِهِ سُبْحَانَ ٱللَّهِ الْعَظِيم",
@@ -98,10 +118,14 @@ export const wird = [
       }),
       new DhikrModel({
         repeat: 3,
-        citations: partial(
-          ...hadith("abudawud", "1516"),
-          ...hadith("tirmidhi", "3434"),
-        ),
+        citations: [
+          ...partial(
+            ...hadith("abudawud", "1516"),
+            ...hadith("tirmidhi", "3434"),
+          ),
+          archivePage("wasilatIbad", "p. 234", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "رَبَّنَا اغْفِرْ لَنَا",
@@ -112,7 +136,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: shortSalawat,
+        citations: [
+          ...shortSalawat,
+          archivePage("wasilatIbad", "p. 234", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، اللَّهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ",
@@ -125,7 +153,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: kalimatTammat,
+        citations: [
+          ...kalimatTammat,
+          archivePage("wasilatIbad", "p. 234", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَعُوْذُ بِكَلِمَاتِ ٱللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
@@ -137,7 +169,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: bismillahLaYadurr,
+        citations: [
+          ...bismillahLaYadurr,
+          archivePage("wasilatIbad", "p. 235", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -151,11 +187,15 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: occasion(
-          ...hadith("abudawud", "5072"),
-          ...hadith("ibnmajah", "3870"),
-          shamelaPage("tuhfatDhakirin", "p. 104", 100),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "5072"),
+            ...hadith("ibnmajah", "3870"),
+            shamelaPage("tuhfatDhakirin", "p. 104", 100),
+          ),
+          archivePage("wasilatIbad", "p. 235", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "رَضِينَا بِاللّٰهِ رَبًّا وَبِالْإِسْلَٰمِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا",
@@ -168,6 +208,10 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          archivePage("wasilatIbad", "p. 235", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ ٱللَّهِ وَالْحَمْدُ لِلَّهِ وَالْخَيْرُ وَالشَّرُّ بِمَشِيئَةِ ٱللَّهِ",
@@ -180,6 +224,10 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          archivePage("wasilatIbad", "p. 235", 117),
+          archivePage("mukhkhIbadah", "p. 253", 252),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "آمَنَّا بِٱللَّهِ وَالْيَوْمِ الْآخِرِ تُبْنَا إِلَى ٱللَّهِ بَاطِنًا وَظَاهِرًا",
@@ -192,7 +240,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: partial(...hadith("ibnmajah", "3850")),
+        citations: [
+          ...partial(...hadith("ibnmajah", "3850")),
+          archivePage("wasilatIbad", "p. 235", 117),
+          archivePage("mukhkhIbadah", "p. 254", 253),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا رَبَّنَا وَاعْفُ عَنَّا وَامْحُ الَّذِي كَانَ مِنَّا",
@@ -204,7 +256,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: partial(...hadith("tirmidhi", "3525")),
+        citations: [
+          ...partial(...hadith("tirmidhi", "3525")),
+          archivePage("wasilatIbad", "p. 235", 117),
+          archivePage("mukhkhIbadah", "p. 254", 253),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا ذَا الْجَلَالِ وَالْإِكْرَامِ أَمِتْنَا عَلَى دِينِ الْإِسْلَام",
@@ -216,6 +272,10 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          archivePage("wasilatIbad", "p. 235", 117),
+          archivePage("mukhkhIbadah", "p. 254", 253),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا قَوِيُّ يَا مَتِين، اِكْفِ شَرَّ الظَّالِمِين",
@@ -227,6 +287,10 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          archivePage("wasilatIbad", "p. 236", 118),
+          archivePage("mukhkhIbadah", "p. 254", 253),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَصْلَحَ ٱللَّهُ أُمُورَ الْمُسْلِمِين، صَرَفَ ٱللَّهُ شَرَّ الْمُؤْذِين",
@@ -239,6 +303,10 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          archivePage("wasilatIbad", "p. 236", 118),
+          archivePage("mukhkhIbadah", "p. 254", 253),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -252,7 +320,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: partial(shamelaPage("hakim", "3/60", 1271)),
+        citations: [
+          ...partial(shamelaPage("hakim", "3/60", 1271)),
+          archivePage("wasilatIbad", "p. 236", 118),
+          archivePage("mukhkhIbadah", "p. 254", 253),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا فَارِجَ الْهَمِّ يَا كَاشِفَ الْغَمِّ يَا مَنْ لِعَبْدِهِ يَغْفِرُ وَيَرْحَم",
@@ -265,6 +337,10 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          archivePage("wasilatIbad", "p. 236", 118),
+          archivePage("mukhkhIbadah", "p. 254", 253),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَسْتَغْفِرُ ٱللَّهَ رَبَّ الْبَرَايَا أَسْتَغْفِرُ ٱللَّهَ مِنَ الْخَطَايَا",
@@ -277,7 +353,11 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: bestRemembrance,
+        citations: [
+          ...bestRemembrance,
+          archivePage("wasilatIbad", "p. 236", 118),
+          archivePage("mukhkhIbadah", "p. 254", 253),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "لَآ إِلَٰهَ إِلَّا ٱللَّهُ",
@@ -288,6 +368,12 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(
+            archivePage("wasilatIbad", "p. 236", 118),
+            archivePage("mukhkhIbadah", "p. 254", 253),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -364,6 +450,12 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(
+            archivePage("wasilatIbad", "p. 237", 118),
+            archivePage("mukhkhIbadah", "p. 254", 253),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -418,6 +510,12 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(
+            archivePage("wasilatIbad", "p. 237", 118),
+            archivePage("mukhkhIbadah", "p. 255", 254),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "الْفَاتِحَة إِلَى أَرْوَاحِ سَادَاتِنَا الصُّوفِيَّةِ ",
@@ -463,6 +561,12 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(
+            archivePage("wasilatIbad", "p. 238", 119),
+            archivePage("mukhkhIbadah", "p. 255", 254),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "الْفَاتِحَة إِلَى رُوحِ سَيِّدِنَا صَاحِبِ الرَّاتِبِ",
@@ -515,6 +619,12 @@ export const wird = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...partial(
+            archivePage("wasilatIbad", "p. 238", 119),
+            archivePage("mukhkhIbadah", "p. 255", 254),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "الْفَاتِحَة إِلَى أَرْوَاحِ كَافَّةِ عِبَادِ ٱللَّهِ الصَّالِحِينَ",
@@ -657,10 +767,13 @@ export const wird = [
       new DhikrModel({
         instruction:
           "After reading the Fātiḥah one raises their hands and asks for whatever one wants and then says:",
-        citations: partial(
-          shamelaPage("musnadShafii", "p. 123", 553),
-          ...hadith("abudawud", "792"),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("musnadShafii", "p. 123", 553),
+            ...hadith("abudawud", "792"),
+          ),
+          archivePage("wasilatIbad", "p. 239", 119),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنَّا نَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ وَنَعُوذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ",
@@ -674,6 +787,7 @@ export const wird = [
       }),
       new DhikrModel({
         instruction: "The following is added:",
+        citations: [archivePage("wasilatIbad", "p. 239", 119)],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -724,7 +838,7 @@ export const wird = [
         ],
       }),
       new DhikrModel({
-        citations: goodEnding,
+        citations: [...goodEnding, archivePage("wasilatIbad", "p. 239", 119)],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا ٱللَّهُ بِهَا، يَا ٱللَّهُ بِهَا، يَا ٱللَّهُ بِحُسْنِ الْخَاتِمَةِ",

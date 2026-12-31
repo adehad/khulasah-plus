@@ -15,7 +15,13 @@ import {
   nisa_64,
   nisa_110,
 } from "@/data/shared/quran-partial";
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -40,6 +46,7 @@ export default [
               ...hadith("hisn", "3"),
             ),
           ),
+          ...occasion(archivePage("maslakQarib", "p. 7", 6)),
         ],
         entries: [
           new DhikrEntryModel({
@@ -75,6 +82,7 @@ export default [
               ...hadith("bukhari", "1154"),
             ),
           ),
+          ...occasion(archivePage("maslakQarib", "p. 8", 7)),
         ],
         entries: [
           new DhikrEntryModel({
@@ -255,6 +263,7 @@ export default [
             shamelaPage("adhkar", "p. 66", 75),
           ),
           ...partial(...occasion(...hadith("bukhari", "4569"))),
+          ...occasion(archivePage("maslakQarib", "p. 10", 9)),
         ],
         entries: [
           imran_190(),
@@ -277,12 +286,18 @@ export default [
     instruction: "The Tahajjud prayer starts with two short raka‛āt.",
     entries: [
       new DhikrModel({
-        citations: [shamelaPage("tabaraniKabir", "9/220", 11102)],
+        citations: [
+          shamelaPage("tabaraniKabir", "9/220", 11102),
+          ...occasion(archivePage("maslakQarib", "p. 22", 21)),
+        ],
         entries: [nisa_64()],
         instruction: "In the FIRST RAKAʽAH, after Sūrah al-Fātiḥah recite:",
       }),
       new DhikrModel({
-        citations: istighfarOtherTimes,
+        citations: [
+          ...istighfarOtherTimes,
+          ...occasion(archivePage("maslakQarib", "p. 23", 22)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَسْتَغْفِرُ اللَّهَ",
@@ -297,12 +312,16 @@ export default [
         citations: [
           shamelaPage("tabaraniKabir", "9/220", 11102),
           ...partial(...hadith("ahmad", "47")),
+          ...occasion(archivePage("maslakQarib", "p. 23", 22)),
         ],
         entries: [nisa_110()],
         instruction: "In the SECOND RAKAʽAH, after Sūrah al-Fātiḥah recite:",
       }),
       new DhikrModel({
-        citations: istighfarOtherTimes,
+        citations: [
+          ...istighfarOtherTimes,
+          ...occasion(archivePage("maslakQarib", "p. 23", 22)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَسْتَغْفِرُ اللَّهَ",
@@ -322,6 +341,7 @@ export default [
               shamelaPage("adhkar", "p. 58", 62),
             ),
           ),
+          ...occasion(archivePage("maslakQarib", "p. 24", 23)),
         ],
         entries: [
           new DhikrEntryModel({
@@ -372,13 +392,16 @@ export default [
         instruction: "Say afterwards:",
       }),
       new DhikrModel({
-        citations: occasion(
-          ...hadith("abudawud", "5061"),
-          shamelaPage("adhkar", "p. 58", 62),
-          shamelaPage("kalimTayyib", "p. 31", 18),
-          shamelaPage("tuhfatDhakirin", "p. 143", 139),
-          shamelaPage("wabilSayyib", "p. 255", 302),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "5061"),
+            shamelaPage("adhkar", "p. 58", 62),
+            shamelaPage("kalimTayyib", "p. 31", 18),
+            shamelaPage("tuhfatDhakirin", "p. 143", 139),
+            shamelaPage("wabilSayyib", "p. 255", 302),
+          ),
+          ...occasion(archivePage("maslakQarib", "p. 9", 8)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "لَا إِلَهَ إِلَّا أَنْتَ",

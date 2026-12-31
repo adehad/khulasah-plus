@@ -12,6 +12,7 @@ import {
   tawbah_129,
 } from "@/data/shared/quran-partial";
 import {
+  archivePage,
   fabricated,
   hadith,
   occasion,
@@ -36,6 +37,10 @@ export default [
             ...hadith("abudawud", "3893"),
             ...hadith("tirmidhi", "3528"),
           ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 151", 150),
+            archivePage("mukhkhIbadah", "p. 224", 223),
+          ),
         ],
         entries: [mu_minun_97(), mu_minun_98()],
       }),
@@ -50,6 +55,10 @@ export default [
             shamelaPage("ihya", "1/334", 334),
           ),
           ...hadith("abudawud", "775"),
+          ...occasion(
+            archivePage("maslakQarib", "p. 154", 153),
+            archivePage("mukhkhIbadah", "p. 224", 223),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -70,6 +79,10 @@ export default [
           ...hadith("tirmidhi", "3604b"),
           ...hadith("muslim", "2708a"),
           ...hadith("abudawud", "3898"),
+          ...occasion(
+            archivePage("maslakQarib", "p. 156", 155),
+            archivePage("mukhkhIbadah", "p. 225", 224),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -83,17 +96,23 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: occasion(
-          ...hadith("abudawud", "5088"),
-          ...hadith("tirmidhi", "3388"),
-          shamelaPage("tuhfatDhakirin", "p. 94", 90),
-          ...hadith("riyadussalihin", "1457"),
-          shamelaPage("ihya", "1/334", 334),
-          ...hadith("hisn", "86"),
-          shamelaPage("kalimTayyib", "p. 23", 10),
-          shamelaPage("wabilSayyib", "p. 243", 290),
-          shamelaPage("adhkar", "p. 160", 203),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "5088"),
+            ...hadith("tirmidhi", "3388"),
+            shamelaPage("tuhfatDhakirin", "p. 94", 90),
+            ...hadith("riyadussalihin", "1457"),
+            shamelaPage("ihya", "1/334", 334),
+            ...hadith("hisn", "86"),
+            shamelaPage("kalimTayyib", "p. 23", 10),
+            shamelaPage("wabilSayyib", "p. 243", 290),
+            shamelaPage("adhkar", "p. 160", 203),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 156", 155),
+            archivePage("mukhkhIbadah", "p. 225", 224),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -108,10 +127,16 @@ export default [
       }),
       new DhikrModel({
         repeat: 3,
-        citations: occasion(
-          shamelaPage("ibnSunni", "p. 52", 102),
-          shamelaPage("adhkar", "p. 167", 210),
-        ),
+        citations: [
+          ...occasion(
+            shamelaPage("ibnSunni", "p. 52", 102),
+            shamelaPage("adhkar", "p. 167", 210),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 157", 156),
+            archivePage("mukhkhIbadah", "p. 225", 224),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "ٱللَّهُمَّ إِنِّي أَصْبَحْتُ مِنْكَ فِي نِعْمَةٍ وَعَافِيَةٍ وَسَتْرٍ",
@@ -144,6 +169,10 @@ export default [
               shamelaPage("wabilSayyib", "p. 102", 151),
             ),
           ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 157", 156),
+            archivePage("mukhkhIbadah", "p. 226", 225),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -170,6 +199,10 @@ export default [
             shamelaPage("adhkar", "p. 217", 279),
           ),
           ...partial(shamelaPage("talkhisHabir", "6/3124", 3120)),
+          ...occasion(
+            archivePage("maslakQarib", "p. 158", 157),
+            archivePage("mukhkhIbadah", "p. 226", 225),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -184,7 +217,13 @@ export default [
       }),
       new DhikrModel({
         repeat: 3,
-        citations: occasion(shamelaPage("wabilSayyib", "p. 211", 260)),
+        citations: [
+          ...occasion(shamelaPage("wabilSayyib", "p. 211", 260)),
+          ...occasion(
+            archivePage("maslakQarib", "p. 158", 157),
+            archivePage("mukhkhIbadah", "p. 226", 225),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "آمَنْتُ بِٱللَّهِ ٱلْعَظِيمِ وَكَفَرْتُ بِٱلْجِبْتِ وَٱلطَّاغُوتِ",
@@ -210,6 +249,10 @@ export default [
           ...hadith("abudawud", "1529"),
           ...hadith("tirmidhi", "3389"),
           ...partial(...occasion(shamelaPage("ihya", "1/318", 318))),
+          ...occasion(
+            archivePage("maslakQarib", "p. 159", 158),
+            archivePage("mukhkhIbadah", "p. 226", 225),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -231,13 +274,21 @@ export default [
             ...hadith("hisn", "83"),
           ),
           ...fabricated(...occasion(...hadith("abudawud", "5081"))),
+          ...occasion(
+            archivePage("maslakQarib", "p. 159", 158),
+            archivePage("mukhkhIbadah", "p. 226", 225),
+          ),
         ],
         entries: [tawbah_129(7)],
       }),
       new DhikrModel({
-        citations: partial(
-          ...occasion(shamelaPage("jamiSaghir", "p. 11303", 11303)),
-        ),
+        citations: [
+          ...partial(...occasion(shamelaPage("jamiSaghir", "p. 11303", 11303))),
+          ...occasion(
+            archivePage("maslakQarib", "p. 160", 159),
+            archivePage("mukhkhIbadah", "p. 226", 225),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "ٱللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلِّمْ",
@@ -250,10 +301,16 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: occasion(
-          shamelaPage("ibnSunni", "p. 40", 70),
-          shamelaPage("adhkar", "p. 166", 209),
-        ),
+        citations: [
+          ...occasion(
+            shamelaPage("ibnSunni", "p. 40", 70),
+            shamelaPage("adhkar", "p. 166", 209),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 160", 159),
+            archivePage("mukhkhIbadah", "p. 226", 225),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "ٱللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فُجَاءَةِ ٱلْخَيْرِ وَأَعُوذُ بِكَ مِنْ فُجَاءَةِ ٱلشَّرِّ",
@@ -279,6 +336,10 @@ export default [
           ),
           ...hadith("bukhari", "6306"),
           ...partial(...occasion(shamelaPage("kalimTayyib", "p. 23", 10))),
+          ...occasion(
+            archivePage("maslakQarib", "p. 160", 159),
+            archivePage("mukhkhIbadah", "p. 226", 225),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -311,12 +372,18 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: occasion(
-          shamelaPage("ibnSunni", "p. 54", 106),
-          shamelaPage("kalimTayyib", "p. 25", 12),
-          shamelaPage("wabilSayyib", "p. 246", 293),
-          shamelaPage("adhkar", "p. 169", 212),
-        ),
+        citations: [
+          ...occasion(
+            shamelaPage("ibnSunni", "p. 54", 106),
+            shamelaPage("kalimTayyib", "p. 25", 12),
+            shamelaPage("wabilSayyib", "p. 246", 293),
+            shamelaPage("adhkar", "p. 169", 212),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 161", 160),
+            archivePage("mukhkhIbadah", "p. 227", 226),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -341,6 +408,10 @@ export default [
               shamelaPage("tuhfatDhakirin", "p. 106", 102),
             ),
           ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 161", 160),
+            archivePage("mukhkhIbadah", "p. 227", 226),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -354,13 +425,19 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: occasion(
-          ...hadith("abudawud", "5075"),
-          shamelaPage("adhkar", "p. 164", 207),
-          shamelaPage("tuhfatDhakirin", "p. 106", 102),
-          shamelaPage("kalimTayyib", "p. 25", 12),
-          shamelaPage("wabilSayyib", "p. 246", 293),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "5075"),
+            shamelaPage("adhkar", "p. 164", 207),
+            shamelaPage("tuhfatDhakirin", "p. 106", 102),
+            shamelaPage("kalimTayyib", "p. 25", 12),
+            shamelaPage("wabilSayyib", "p. 246", 293),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 162", 161),
+            archivePage("mukhkhIbadah", "p. 227", 226),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَعْلَمُ",
@@ -379,6 +456,10 @@ export default [
             shamelaPage("kalimTayyib", "p. 25", 12),
           ),
           ...partial(...hadith("muslim", "2713a")),
+          ...occasion(
+            archivePage("maslakQarib", "p. 162", 161),
+            archivePage("mukhkhIbadah", "p. 227", 226),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -402,6 +483,10 @@ export default [
             ),
           ),
           ...partial(...hadith("tirmidhi", "3524")),
+          ...occasion(
+            archivePage("maslakQarib", "p. 162", 161),
+            archivePage("mukhkhIbadah", "p. 227", 226),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -437,6 +522,10 @@ export default [
             shamelaPage("adhkar", "p. 165", 208),
           ),
           ...partial(...hadith("bukhari", "6369")),
+          ...occasion(
+            archivePage("maslakQarib", "p. 163", 162),
+            archivePage("mukhkhIbadah", "p. 227", 226),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -474,6 +563,10 @@ export default [
             ...hadith("hisn", "84"),
           ),
           ...partial(...occasion(...hadith("ibnmajah", "3871"))),
+          ...occasion(
+            archivePage("maslakQarib", "p. 163", 162),
+            archivePage("mukhkhIbadah", "p. 227", 226),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -486,18 +579,24 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...occasion(
-            ...hadith("abudawud", "5074"),
-            ...hadith("ibnmajah", "3871"),
-            ...hadith("hisn", "84"),
-            shamelaPage("tuhfatDhakirin", "p. 102", 98),
-            shamelaPage("wabilSayyib", "p. 245", 292),
-            shamelaPage("adhkar", "p. 162", 205),
-            shamelaPage("ihya", "1/318", 318),
-            shamelaPage("kalimTayyib", "p. 25", 12),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("abudawud", "5074"),
+              ...hadith("ibnmajah", "3871"),
+              ...hadith("hisn", "84"),
+              shamelaPage("tuhfatDhakirin", "p. 102", 98),
+              shamelaPage("wabilSayyib", "p. 245", 292),
+              shamelaPage("adhkar", "p. 162", 205),
+              shamelaPage("ihya", "1/318", 318),
+              shamelaPage("kalimTayyib", "p. 25", 12),
+            ),
           ),
-        ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 163", 162),
+            archivePage("mukhkhIbadah", "p. 228", 227),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -510,15 +609,21 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: occasion(
-          ...hadith("ibnmajah", "3871"),
-          ...hadith("abudawud", "5074"),
-          shamelaPage("tuhfatDhakirin", "p. 102", 98),
-          shamelaPage("ihya", "1/318", 318),
-          ...hadith("hisn", "84"),
-          shamelaPage("kalimTayyib", "p. 25", 12),
-          shamelaPage("wabilSayyib", "p. 245", 292),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("ibnmajah", "3871"),
+            ...hadith("abudawud", "5074"),
+            shamelaPage("tuhfatDhakirin", "p. 102", 98),
+            shamelaPage("ihya", "1/318", 318),
+            ...hadith("hisn", "84"),
+            shamelaPage("kalimTayyib", "p. 25", 12),
+            shamelaPage("wabilSayyib", "p. 245", 292),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 164", 163),
+            archivePage("mukhkhIbadah", "p. 228", 227),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "ٱللَّهُمَّ اسْتُرْ عَوْرَاتِيِ وَآمِنْ رَوْعَاتِي",
@@ -528,15 +633,21 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: occasion(
-          ...hadith("abudawud", "5074"),
-          ...hadith("ibnmajah", "3871"),
-          shamelaPage("adhkar", "p. 162", 205),
-          shamelaPage("tuhfatDhakirin", "p. 102", 98),
-          ...hadith("hisn", "84"),
-          shamelaPage("kalimTayyib", "p. 25", 12),
-          shamelaPage("wabilSayyib", "p. 245", 292),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "5074"),
+            ...hadith("ibnmajah", "3871"),
+            shamelaPage("adhkar", "p. 162", 205),
+            shamelaPage("tuhfatDhakirin", "p. 102", 98),
+            ...hadith("hisn", "84"),
+            shamelaPage("kalimTayyib", "p. 25", 12),
+            shamelaPage("wabilSayyib", "p. 245", 292),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 164", 163),
+            archivePage("mukhkhIbadah", "p. 228", 227),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -555,12 +666,18 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...occasion(
-            shamelaPage("tabaraniAwsat", "1/306", 1038),
-            shamelaPage("qutAlQulub", "1/79", 73),
+        citations: [
+          ...partial(
+            ...occasion(
+              shamelaPage("tabaraniAwsat", "1/306", 1038),
+              shamelaPage("qutAlQulub", "1/79", 73),
+            ),
           ),
-        ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 165", 164),
+            archivePage("mukhkhIbadah", "p. 228", 227),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -587,6 +704,10 @@ export default [
             shamelaPage("adhkar", "p. 165", 208),
           ),
           ...partial(...occasion(shamelaPage("ihya", "1/327", 327))),
+          ...occasion(
+            archivePage("maslakQarib", "p. 165", 164),
+            archivePage("mukhkhIbadah", "p. 228", 227),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -607,19 +728,25 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...occasion(
-            ...hadith("abudawud", "5068"),
-            ...hadith("tirmidhi", "3391"),
-            shamelaPage("tuhfatDhakirin", "p. 99", 95),
-            ...hadith("hisn", "78"),
-            ...hadith("riyadussalihin", "1453"),
-            shamelaPage("ihya", "1/327", 327),
-            shamelaPage("kalimTayyib", "p. 22", 9),
-            shamelaPage("wabilSayyib", "p. 241", 288),
-            shamelaPage("adhkar", "p. 158", 201),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("abudawud", "5068"),
+              ...hadith("tirmidhi", "3391"),
+              shamelaPage("tuhfatDhakirin", "p. 99", 95),
+              ...hadith("hisn", "78"),
+              ...hadith("riyadussalihin", "1453"),
+              shamelaPage("ihya", "1/327", 327),
+              shamelaPage("kalimTayyib", "p. 22", 9),
+              shamelaPage("wabilSayyib", "p. 241", 288),
+              shamelaPage("adhkar", "p. 158", 201),
+            ),
           ),
-        ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 166", 165),
+            archivePage("mukhkhIbadah", "p. 228", 227),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -632,20 +759,26 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...occasion(
-            ...hadith("abudawud", "5084"),
-            ...hadith("muslim", "2723b"),
-            shamelaPage("tuhfatDhakirin", "p. 98", 94),
-            ...hadith("hisn", "77"),
-            shamelaPage("kalimTayyib", "p. 22", 9),
-            ...hadith("riyadussalihin", "1455"),
-            shamelaPage("adhkar", "p. 163", 206),
-            shamelaPage("ihya", "1/327", 327),
-            shamelaPage("wabilSayyib", "p. 241", 288),
-            ...hadith("hisn", "89"),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("abudawud", "5084"),
+              ...hadith("muslim", "2723b"),
+              shamelaPage("tuhfatDhakirin", "p. 98", 94),
+              ...hadith("hisn", "77"),
+              shamelaPage("kalimTayyib", "p. 22", 9),
+              ...hadith("riyadussalihin", "1455"),
+              shamelaPage("adhkar", "p. 163", 206),
+              shamelaPage("ihya", "1/327", 327),
+              shamelaPage("wabilSayyib", "p. 241", 288),
+              ...hadith("hisn", "89"),
+            ),
           ),
-        ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 166", 165),
+            archivePage("mukhkhIbadah", "p. 228", 227),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "أَصْبَحْنَا وَأَصْبَحَ ٱلْمُلْكُ لِلَّهِ وَٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِين",
@@ -657,12 +790,18 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: occasion(
-          ...hadith("abudawud", "5084"),
-          ...hadith("hisn", "89"),
-          shamelaPage("tuhfatDhakirin", "p. 99", 95),
-          shamelaPage("adhkar", "p. 163", 206),
-        ),
+        citations: [
+          ...occasion(
+            ...hadith("abudawud", "5084"),
+            ...hadith("hisn", "89"),
+            shamelaPage("tuhfatDhakirin", "p. 99", 95),
+            shamelaPage("adhkar", "p. 163", 206),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 166", 165),
+            archivePage("mukhkhIbadah", "p. 228", 227),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -675,16 +814,22 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...occasion(
-            ...hadith("abudawud", "5084"),
-            ...hadith("muslim", "2723b"),
-            shamelaPage("tuhfatDhakirin", "p. 98", 94),
-            ...hadith("hisn", "77"),
-            shamelaPage("adhkar", "p. 163", 206),
-            shamelaPage("ihya", "1/327", 327),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("abudawud", "5084"),
+              ...hadith("muslim", "2723b"),
+              shamelaPage("tuhfatDhakirin", "p. 98", 94),
+              ...hadith("hisn", "77"),
+              shamelaPage("adhkar", "p. 163", 206),
+              shamelaPage("ihya", "1/327", 327),
+            ),
           ),
-        ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 167", 166),
+            archivePage("mukhkhIbadah", "p. 229", 228),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -705,16 +850,22 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          ...occasion(
-            ...hadith("abudawud", "5073"),
-            shamelaPage("tuhfatDhakirin", "p. 104", 100),
-            ...hadith("hisn", "81"),
-            shamelaPage("kalimTayyib", "p. 24", 11),
-            shamelaPage("adhkar", "p. 162", 205),
-            shamelaPage("wabilSayyib", "p. 245", 292),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("abudawud", "5073"),
+              shamelaPage("tuhfatDhakirin", "p. 104", 100),
+              ...hadith("hisn", "81"),
+              shamelaPage("kalimTayyib", "p. 24", 11),
+              shamelaPage("adhkar", "p. 162", 205),
+              shamelaPage("wabilSayyib", "p. 245", 292),
+            ),
           ),
-        ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 167", 166),
+            archivePage("mukhkhIbadah", "p. 229", 228),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -742,6 +893,12 @@ export default [
             ...hadith("hisn", "94"),
           ),
           ...hadith("abudawud", "1503"),
+          ...partial(
+            ...occasion(
+              archivePage("maslakQarib", "p. 168", 167),
+              archivePage("mukhkhIbadah", "p. 229", 228),
+            ),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -767,6 +924,12 @@ export default [
             ),
           ),
           ...partial(...hadith("abudawud", "1503")),
+          ...partial(
+            ...occasion(
+              archivePage("maslakQarib", "p. 168", 167),
+              archivePage("mukhkhIbadah", "p. 229", 228),
+            ),
+          ),
         ],
         entries: [
           new DhikrEntryModel({
@@ -934,13 +1097,21 @@ export default [
       }),
       new DhikrModel({
         repeat: 3,
-        citations: partial(
-          ...occasion(
-            ...hadith("tirmidhi", "3474"),
-            ...hadith("hisn", "72"),
-            shamelaPage("adhkar", "p. 156", 199),
+        citations: [
+          ...partial(
+            ...occasion(
+              ...hadith("tirmidhi", "3474"),
+              ...hadith("hisn", "72"),
+              shamelaPage("adhkar", "p. 156", 199),
+            ),
           ),
-        ),
+          ...partial(
+            ...occasion(
+              archivePage("maslakQarib", "p. 169", 168),
+              archivePage("mukhkhIbadah", "p. 229", 228),
+            ),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",

@@ -9,12 +9,14 @@ export interface Source {
   died?: Year;
   /** One sentence on what the book is */
   about: string;
-  /** A collection of narrations, a scholar's selection of adhkar arranged by occasion, or any other book */
-  kind: "hadith" | "adhkar" | "other";
+  /** A collection of narrations, a scholar's selection of adhkar arranged by occasion, any other book, or a book of Ba ʿAlawī litanies */
+  kind: "hadith" | "adhkar" | "other" | "litanies";
   /** Numbered on sunnah.com under this source's key */
   onSunnah?: true;
   /** Book ID on shamela.ws */
   shamelaBook?: number;
+  /** Item ID of the scan on archive.org */
+  archiveItem?: string;
 }
 
 interface Year {
@@ -22,7 +24,7 @@ interface Year {
   ce: number;
 }
 
-/** Works that can be cited, in display order: hadith collections from the soundest down, then books of adhkar, then other books. */
+/** Works that can be cited, in display order: hadith collections from the soundest down, then books of adhkar, then other books, then books of litanies. */
 export const SOURCES = {
   bukhari: {
     name: "Ṣaḥīḥ al-Bukhārī",
@@ -928,6 +930,51 @@ export const SOURCES = {
     about: "A Quran commentary centred on legal rulings.",
     kind: "other",
     shamelaBook: 20855,
+  },
+  wasilatIbad: {
+    name: "Wasīlat al-ʿIbād",
+    title: "Wasīlat al-ʿIbād ilā Zād al-Maʿād",
+    titleArabic: "وسيلة العباد إلى زاد المعاد",
+    author: "ʿAbd Allāh ibn ʿAlawī al-Ḥaddād",
+    born: { ah: 1044, ce: 1634 },
+    died: { ah: 1132, ce: 1720 },
+    about:
+      "Supplications and litanies of Imam al-Ḥaddād, collected by ʿAlawī ibn Muḥammad ibn Ṭāhir al-Ḥaddād.",
+    kind: "litanies",
+    archiveItem: "sehsy786_gmail_20160208_1403",
+  },
+  qirtas: {
+    name: "al-Qirṭās",
+    title: "al-Qirṭās Sharḥ Rātib al-Imām ʿUmar ibn ʿAbd al-Raḥmān al-ʿAṭṭās",
+    titleArabic: "القرطاس شرح راتب الإمام عمر بن عبد الرحمن العطاس",
+    author: "ʿAlī ibn Ḥasan al-ʿAṭṭās",
+    born: { ah: 1121, ce: 1709 },
+    died: { ah: 1172, ce: 1759 },
+    about: "A commentary on the Rātib of ʿUmar al-ʿAṭṭās.",
+    kind: "litanies",
+    archiveItem: "acam74_gmail",
+  },
+  maslakQarib: {
+    name: "al-Maslak al-Qarīb",
+    title: "al-Maslak al-Qarīb li-Kull Sālik Munīb",
+    titleArabic: "المسلك القريب لكل سالك منيب",
+    author: "Ṭāhir ibn Ḥusayn ibn Ṭāhir",
+    born: { ah: 1184, ce: 1770 },
+    died: { ah: 1241, ce: 1825 },
+    about:
+      "The adhkar and litanies of a day and night in order, from waking before dawn to sleep.",
+    kind: "litanies",
+    archiveItem: "almaslk.algreeb",
+  },
+  mukhkhIbadah: {
+    name: "Mukhkh al-ʿIbādah",
+    title: "Mukhkh al-ʿIbādah li-Ahl al-Sulūk wa-al-Irādah",
+    titleArabic: "مخ العبادة لأهل السلوك والإرادة",
+    author: "ʿAbd Allāh ibn Muṣṭafā al-ʿAydarūs",
+    about:
+      "A collection of supplications, litanies and blessings upon the Prophet by many scholars.",
+    kind: "litanies",
+    archiveItem: "moh.alibadah",
   },
 } as const satisfies Record<string, Source>;
 

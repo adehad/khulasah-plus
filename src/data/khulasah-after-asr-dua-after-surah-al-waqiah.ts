@@ -1,6 +1,12 @@
 import { arhamarRahimin } from "@/data/shared/hadith";
 import { saffat_180_182 } from "@/data/shared/quran-partial";
-import { hadith, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -8,10 +14,16 @@ export default [
     title: "Dua after Surah al-Waqiah",
     entries: [
       new DhikrModel({
-        citations: partial(
-          shamelaPage("mujamUdaba", "5/1944", 1942),
-          shamelaPage("tiraz", "1/65", 63),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("mujamUdaba", "5/1944", 1942),
+            shamelaPage("tiraz", "1/65", 63),
+          ),
+          ...occasion(
+            archivePage("maslakQarib", "p. 149", 148),
+            archivePage("mukhkhIbadah", "p. 222", 221),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ صُنْ وُجُوهَنَا بِالْيَسَارِ",
@@ -55,7 +67,13 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(shamelaPage("jamiAhmad", "6/160", 614)),
+        citations: [
+          ...partial(shamelaPage("jamiAhmad", "6/160", 614)),
+          ...occasion(
+            archivePage("maslakQarib", "p. 150", 149),
+            archivePage("mukhkhIbadah", "p. 223", 222),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -68,7 +86,13 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: arhamarRahimin,
+        citations: [
+          ...arhamarRahimin,
+          ...occasion(
+            archivePage("maslakQarib", "p. 150", 149),
+            archivePage("mukhkhIbadah", "p. 223", 222),
+          ),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا أَرْحَمَ الرَّاحِمِينَ",
@@ -79,7 +103,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(...hadith("tirmidhi", "3563")),
+        citations: [
+          ...partial(...hadith("tirmidhi", "3563")),
+          ...occasion(archivePage("maslakQarib", "p. 150", 149)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:

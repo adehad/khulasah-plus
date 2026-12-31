@@ -16,7 +16,13 @@ import {
   ya_sin_66_67,
   yusuf_64,
 } from "@/data/shared/quran-partial";
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 const hizbAlBahrContent = [
@@ -29,6 +35,8 @@ const hizbAlBahrContent = [
         citations: [
           shamelaPage("safadiWafi", "21/142", 5888),
           ...partial(shamelaPage("rihlaIbnBattuta", "1/189", 166)),
+          ...occasion(archivePage("maslakQarib", "p. 250", 249)),
+          archivePage("mukhkhIbadah", "p. 262", 261),
         ],
         entries: [
           new DhikrEntryModel({
@@ -66,6 +74,10 @@ const hizbAlBahrContent = [
         ],
       }),
       new DhikrModel({
+        citations: [
+          ...occasion(archivePage("maslakQarib", "p. 251", 250)),
+          archivePage("mukhkhIbadah", "p. 262", 261),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "فَقَدِ",
@@ -80,6 +92,8 @@ const hizbAlBahrContent = [
         citations: [
           shamelaPage("rihlaIbnBattuta", "1/189", 166),
           ...partial(...hadith("muslim", "1342")),
+          ...occasion(archivePage("maslakQarib", "p. 252", 251)),
+          archivePage("mukhkhIbadah", "p. 262", 261),
         ],
         entries: [
           new DhikrEntryModel({
@@ -221,6 +235,8 @@ const hizbAlBahrContent = [
           ...hadith("muslim", "1777"),
           shamelaPage("ahmad", "4/487", 1997),
           shamelaPage("rihlaIbnBattuta", "1/190", 167),
+          ...occasion(archivePage("maslakQarib", "p. 257", 256)),
+          archivePage("mukhkhIbadah", "p. 264", 263),
         ],
         entries: [
           new DhikrEntryModel({
@@ -236,10 +252,14 @@ const hizbAlBahrContent = [
       shura_1_2(1, "", false),
       rahman_19_20(1, "", false),
       new DhikrModel({
-        citations: partial(
-          ...hadith("abudawud", "2597"),
-          ...hadith("tirmidhi", "1682"),
-        ),
+        citations: [
+          ...partial(
+            ...hadith("abudawud", "2597"),
+            ...hadith("tirmidhi", "1682"),
+          ),
+          ...occasion(archivePage("maslakQarib", "p. 258", 257)),
+          archivePage("mukhkhIbadah", "p. 265", 264),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "حمٓ",
@@ -257,7 +277,11 @@ const hizbAlBahrContent = [
       }),
       ghafir_1_3(1, "", false),
       new DhikrModel({
-        citations: [shamelaPage("safadiWafi", "21/143", 5889)],
+        citations: [
+          shamelaPage("safadiWafi", "21/143", 5889),
+          ...occasion(archivePage("maslakQarib", "p. 259", 258)),
+          archivePage("mukhkhIbadah", "p. 265", 264),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "بِسْمِ اللَّهِ بَابُنَا",
@@ -288,7 +312,11 @@ const hizbAlBahrContent = [
       }),
       baqarah_137(1, "", false),
       new DhikrModel({
-        citations: [shamelaPage("rihlaIbnBattuta", "1/190", 167)],
+        citations: [
+          shamelaPage("rihlaIbnBattuta", "1/190", 167),
+          ...occasion(archivePage("maslakQarib", "p. 260", 259)),
+          archivePage("mukhkhIbadah", "p. 265", 264),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "سَتْرُ الْعَرْشِ مَسْبُولٌ عَلَيْنَا",
@@ -326,6 +354,8 @@ const hizbAlBahrContent = [
             ),
           ),
           ...partial(...hadith("bukhari", "6409")),
+          ...occasion(archivePage("maslakQarib", "p. 261", 260)),
+          archivePage("mukhkhIbadah", "p. 265", 264),
         ],
         entries: [
           new DhikrEntryModel({
@@ -351,10 +381,14 @@ const hizbAlBahrContent = [
         "Ayatul Kursi - it is better if it is read in one breath",
       ),
       new DhikrModel({
-        citations: partial(
-          ...hadith("muslim", "2708a"),
-          ...hadith("tirmidhi", "3502"),
-        ),
+        citations: [
+          ...partial(
+            ...hadith("muslim", "2708a"),
+            ...hadith("tirmidhi", "3502"),
+          ),
+          ...occasion(archivePage("maslakQarib", "p. 264", 263)),
+          ...partial(archivePage("mukhkhIbadah", "p. 266", 265)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "يَا اللَّهُ يَا نُورُ يَا حَقُّ يَا مُبِينُ",

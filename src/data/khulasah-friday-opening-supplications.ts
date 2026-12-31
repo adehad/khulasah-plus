@@ -19,7 +19,7 @@ import {
   imran_26,
   imran_27,
 } from "@/data/shared/quran-partial";
-import { hadith, partial, shamelaPage } from "@/models/citation";
+import { archivePage, hadith, partial, shamelaPage } from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -37,10 +37,13 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(
-          shamelaPage("darimi", "4/2131", 4703),
-          shamelaPage("tabaraniKabir", "9/137", 10717),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("darimi", "4/2131", 4703),
+            shamelaPage("tabaraniKabir", "9/137", 10717),
+          ),
+          archivePage("maslakQarib", "p. 108", 107),
+        ],
         entries: [
           baqarah_1(),
           baqarah_2(),
@@ -50,11 +53,17 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: greatestNameInBaqarah163,
+        citations: [
+          ...greatestNameInBaqarah163,
+          archivePage("maslakQarib", "p. 109", 108),
+        ],
         entries: [baqarah_163()],
       }),
       new DhikrModel({
-        citations: [shamelaPage("nawadirUsul", "3/267", 987)],
+        citations: [
+          shamelaPage("nawadirUsul", "3/267", 987),
+          archivePage("maslakQarib", "p. 109", 108),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -78,21 +87,30 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: kursiOtherTimes,
+        citations: [
+          ...kursiOtherTimes,
+          archivePage("maslakQarib", "p. 110", 109),
+        ],
         entries: [baqarah_255()],
       }),
       new DhikrModel({
-        citations: partial(
-          ...hadith("bukhari", "4008"),
-          ...hadith("muslim", "806", "125"),
-        ),
+        citations: [
+          ...partial(
+            ...hadith("bukhari", "4008"),
+            ...hadith("muslim", "806", "125"),
+          ),
+          ...partial(archivePage("maslakQarib", "p. 111", 110)),
+        ],
         entries: [baqarah_284(), baqarah_285(), baqarah_286_verse()],
       }),
       new DhikrModel({
-        citations: partial(
-          shamelaPage("tabaraniKabir", "10/199", 12454),
-          ...hadith("ahmad", "1421"),
-        ),
+        citations: [
+          ...partial(
+            shamelaPage("tabaraniKabir", "10/199", 12454),
+            ...hadith("ahmad", "1421"),
+          ),
+          ...partial(archivePage("maslakQarib", "p. 113", 112)),
+        ],
         entries: [
           imran_18(),
           new DhikrEntryModel({
@@ -121,7 +139,10 @@ export default [
         ],
       }),
       new DhikrModel({
-        citations: partial(shamelaPage("ibnSunni", "p. 111", 237)),
+        citations: [
+          ...partial(shamelaPage("ibnSunni", "p. 111", 237)),
+          archivePage("maslakQarib", "p. 113", 112),
+        ],
         entries: [imran_19(), imran_26(), imran_27()],
       }),
       new DhikrModel({

@@ -1,5 +1,11 @@
 import { rightOfThoseWhoAsk } from "@/data/shared/hadith";
-import { hadith, occasion, partial, shamelaPage } from "@/models/citation";
+import {
+  archivePage,
+  hadith,
+  occasion,
+  partial,
+  shamelaPage,
+} from "@/models/citation";
 import { DhikrEntryModel, DhikrModel, WirdModel } from "@/models/recitation";
 
 export default [
@@ -9,17 +15,20 @@ export default [
       "Remember the etiquettes and supplications when leaving the house, walking to the mosque, entering it, and exiting from it.",
     entries: [
       new DhikrModel({
-        citations: partial(
-          ...occasion(
-            shamelaPage("ibnSunni", "p. 75", 158),
-            ...hadith("ahmad", "471"),
-            shamelaPage("wabilSayyib", "p. 261", 308),
-            shamelaPage("adhkar", "p. 78", 95),
-            ...hadith("hisn", "16"),
-            ...hadith("riyadussalihin", "83"),
-            shamelaPage("kalimTayyib", "p. 36", 23),
+        citations: [
+          ...partial(
+            ...occasion(
+              shamelaPage("ibnSunni", "p. 75", 158),
+              ...hadith("ahmad", "471"),
+              shamelaPage("wabilSayyib", "p. 261", 308),
+              shamelaPage("adhkar", "p. 78", 95),
+              ...hadith("hisn", "16"),
+              ...hadith("riyadussalihin", "83"),
+              shamelaPage("kalimTayyib", "p. 36", 23),
+            ),
           ),
-        ),
+          ...occasion(archivePage("maslakQarib", "p. 83", 82)),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic:
@@ -37,7 +46,10 @@ export default [
     title: "Supplication for Walking to the Mosque and Any Act of Obedience",
     entries: [
       new DhikrModel({
-        citations: occasion(...rightOfThoseWhoAsk),
+        citations: [
+          ...occasion(...rightOfThoseWhoAsk),
+          ...partial(...occasion(archivePage("maslakQarib", "p. 84", 83))),
+        ],
         entries: [
           new DhikrEntryModel({
             arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِحَقِّ السَّائِلِينَ عَلَيْكَ",
